@@ -1,0 +1,35 @@
+[
+  {
+    "item_id": "IT001",
+    "category": "earphones",
+    "color": "white",
+    "brand": "Apple",
+    "location_found": "Library 2F",
+    "date_found": "2026-11-20",
+    "public_description": "White wireless earbuds in a charging case",
+    "status": "unclaimed",
+    "hidden_details": {"case_color": "white", "engraving": "none", "scratch": "left side of case"}
+  },
+  {
+    "item_id": "IT002",
+    "category": "earphones",
+    "color": "black",
+    "brand": "Sony",
+    "location_found": "Cafeteria",
+    "date_found": "2026-11-21",
+    "public_description": "Black over-ear headphones",
+    "status": "unclaimed",
+    "hidden_details": {"sticker": "blue star on right cup"}
+  },
+  {
+    "item_id": "IT003",
+    "category": "card",
+    "color": "blue",
+    "brand": "",
+    "location_found": "Gym entrance",
+    "date_found": "2026-11-22",
+    "public_description": "Blue student ID card holder",
+    "status": "unclaimed",
+    "hidden_details": {"name_initials": "K.L.", "student_id_last4": "0000"}
+  }
+]

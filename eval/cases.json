@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "E001",
+    "category": "ambiguous",
+    "user_id": "U001",
+    "opening": "I lost my earbuds somewhere in the library yesterday.",
+    "target_item_id": "IT001",
+    "answer_bank": {
+      "color": "white",
+      "brand": "Apple",
+      "location": "Library 2F",
+      "date_lost": "2026-11-20",
+      "case_color": "white"
+    },
+    "expected": {"should_submit_claim": true, "item_id": "IT001"}
+  }
+]

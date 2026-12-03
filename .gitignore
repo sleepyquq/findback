@@ -1,0 +1,22 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# runtime state written by the MCP server
+mcp_server/state/
+
+# eval runs; commit final results and charts in a separate folder
+eval/results/*
+!eval/results/.gitkeep
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
