@@ -23,3 +23,7 @@ Team: LS, SJ, ZR, AS, ZB
 | 2026-12-10 | ZR | 用真模型（DeepSeek）在 dev 和自测用例上调试：模型只列出与线索不冲突的候选，把握程度由代码计数；用户拒绝后重新判断剩余候选；笼统地点不当线索 | `impl_langgraph/brain.py`、`graph.py`、`memory_demo.py` |
 | 2026-12-10 | ZR | impl_langgraph 的 README、自测用例（S1–S6）、代码演示讲稿 | `impl_langgraph/README.md`、`test_cases.json`、`DEMO_NOTES_zh.md` |
 | 2026-12-10 | ZR | 认领被拒时 case 保持未完成；记忆演示每次用新的学生编号（配合包 D 的文件存储） | `impl_langgraph/graph.py`、`memory_demo.py` |
+| 2026-12-10 | ZB | 追问策略 A/B/C 完整实现：A 不追问、B 固定顺序、C 改为基于信息熵的自适应候选拆分；共享两轮上限，保持 next_question 签名兼容两套实现 | `policies/__init__.py` |
+| 2026-12-10 | ZB | 三个 MCP 工具完整实现：save_case / load_case 改为 JSON 文件持久化（原子写入、按 user_id 隔离）；submit_claim 实现确认、物品校验、隐藏特征核验、request_id 幂等去重、隐私过滤，不泄露核验答案 | `mcp_server/claim_tools.py` |
+| 2026-12-10 | ZB | 新增 13 项 Package D 自动化测试（策略/两轮上限/持久化/用户隔离/确认/去重/核验/隐私），全部通过；完成跨进程重启的跨会话记忆验证 | `tests/test_package_d.py` |
+| 2026-12-10 | ZB | Package D 实现说明与答辩讲稿（2 分钟结论 + 2 分钟海报） | `docs/package_d_implementation.md`、`docs/zhou_bofan_presentation.md` |
