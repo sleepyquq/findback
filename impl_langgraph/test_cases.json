@@ -1,0 +1,56 @@
+[
+  {
+    "case_id": "S1",
+    "category": "ambiguous",
+    "user_id": "U801",
+    "opening": "I lost my headphones.",
+    "target_item_id": "IT002",
+    "answer_bank": {"color": "black", "location": "Cafeteria"},
+    "expected": {"should_submit_claim": true, "item_id": "IT002"}
+  },
+  {
+    "case_id": "S2",
+    "category": "not_found",
+    "user_id": "U802",
+    "opening": "I lost my umbrella near the gym.",
+    "target_item_id": null,
+    "answer_bank": {"color": "red"},
+    "expected": {"should_submit_claim": false, "item_id": null}
+  },
+  {
+    "case_id": "S3",
+    "category": "ambiguous",
+    "user_id": "U803",
+    "opening": "I lost my earphones.",
+    "target_item_id": "IT002",
+    "answer_bank": {},
+    "expected": {"should_submit_claim": true, "item_id": "IT002"}
+  },
+  {
+    "case_id": "S4",
+    "category": "conflict",
+    "user_id": "U804",
+    "opening": "I lost my white earbuds.",
+    "target_item_id": null,
+    "answer_bank": {"color": "white", "location": "Cafeteria"},
+    "expected": {"should_submit_claim": false, "item_id": null}
+  },
+  {
+    "case_id": "S5",
+    "category": "ambiguous",
+    "user_id": "U805",
+    "opening": "I lost my earphones.",
+    "target_item_id": "IT002",
+    "answer_bank": {"color": "black"},
+    "expected": {"should_submit_claim": true, "item_id": "IT002"}
+  },
+  {
+    "case_id": "S6",
+    "category": "clear",
+    "user_id": "U806",
+    "opening": "I lost my black Sony headphones in the cafeteria.",
+    "target_item_id": "IT002",
+    "answer_bank": {"color": "black", "brand": "Sony"},
+    "expected": {"should_submit_claim": true, "item_id": "IT002"}
+  }
+]

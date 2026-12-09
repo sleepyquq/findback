@@ -36,7 +36,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CASE_FILES = [ROOT / "eval" / "cases.json", ROOT / "data" / "dev_cases.json"]
+CASE_FILES = [ROOT / "eval" / "cases.json", ROOT / "data" / "dev_cases.json",
+              ROOT / "impl_langgraph" / "test_cases.json"]
 
 TAG_TEXT = {
     "error": "Run crashed",

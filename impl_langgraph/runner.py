@@ -97,16 +97,18 @@ def print_conversation(trace: Trace, show_results: tuple[str, ...] = ()) -> None
 
 
 def find_case(case_id: str) -> dict:
-    for path in [ROOT / "eval" / "cases.json", ROOT / "data" / "dev_cases.json"]:
+    for path in [ROOT / "eval" / "cases.json", ROOT / "data" / "dev_cases.json",
+                 ROOT / "impl_langgraph" / "test_cases.json"]:
         for case in json.loads(path.read_text(encoding="utf-8")):
             if case["case_id"] == case_id:
                 return case
-    raise SystemExit(f"case {case_id} not found in eval/cases.json or data/dev_cases.json")
+    raise SystemExit(f"case {case_id} not found in eval/cases.json, data/dev_cases.json "
+                     f"or impl_langgraph/test_cases.json")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run one FindBack case with the LangGraph version.")
-    parser.add_argument("case_id", help="e.g. D001 (dev) or E001 (eval)")
+    parser.add_argument("case_id", help="e.g. D001 (dev), E001 (eval) or S5 (package C self-test)")
     parser.add_argument("--policy", default="C", choices=["A", "B", "C"])
     args = parser.parse_args()
 
