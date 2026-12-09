@@ -7,9 +7,10 @@
     python -m impl_langgraph.memory_demo            # with the model from .env
     python -m impl_langgraph.memory_demo --rules    # keyword stand-in, no API key
 
-Session 1: the student only says "earphones" and remembers nothing else. The
-graph asks its two questions, finds no single supported match and saves an
-open case with save_case.
+Session 1: the student lost "earphones" but is not sure whether they were
+headphones or earbuds, and remembers nothing else. Both found earphones fit,
+so the graph asks its two questions, gets no answer, and saves an open case
+with save_case.
 
 Session 2: the same student returns and only says the colour. load_case
 restores the description, the known clues and the questions already asked,
@@ -33,7 +34,8 @@ TARGET = "IT001"
 
 SESSION_1 = {
     "case_id": "MEM-1", "user_id": USER_ID, "target_item_id": TARGET,
-    "opening": "Hi, I lost my earphones somewhere on campus.",
+    "opening": "Hi, I lost my earphones somewhere on campus. I'm not sure if it was "
+               "my headphones or my earbuds that I had with me.",
     "answer_bank": {},  # remembers nothing yet
 }
 SESSION_2 = {

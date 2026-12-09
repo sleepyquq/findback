@@ -40,21 +40,38 @@ class Clues(BaseModel):
     category: str | None = Field(None, description="One of the allowed categories, or null if unclear.")
     color: str | None = Field(None, description="Colour of the item, or null if not mentioned.")
     brand: str | None = Field(None, description="Brand, or null if not mentioned.")
-    location: str | None = Field(None, description="Where it was lost, as the student said it, or null.")
+    location: str | None = Field(
+        None, description="A specific place where it was lost (a building, room or area, e.g. 'library'), "
+                          "as the student said it. null if no place or only a vague one "
+                          "('on campus', 'somewhere', 'around here').")
     date_lost: str | None = Field(
         None, description="Date lost as YYYY-MM-DD only if an explicit date is given; "
                           "null for relative dates such as 'yesterday'.")
 
 
-class Match(BaseModel):
-    """Which candidate fits the student's clues best."""
+class Judgement(BaseModel):
+    """What the model returns in the match step."""
+    consistent_item_ids: list[str] = Field(
+        description="item_id of every candidate that no clue conflicts with.")
     best_item_id: str | None = Field(
-        description="item_id of the best-fitting candidate, or null if none fits.")
-    confidence: Literal["high", "medium", "low"] = Field(
-        description="high: exactly one candidate fits and no clue conflicts with it. "
-                    "medium: a candidate fits but another one fits as well, or key clues are missing. "
-                    "low: no candidate fits, or the clues conflict.")
+        description="The consistent candidate that fits best, or null if none is consistent.")
     reason: str = Field(description="One sentence explaining the choice.")
+
+
+class Match(BaseModel):
+    """Result of the match step as the graph uses it.
+
+    The model only judges each candidate (Judgement); the confidence is then
+    counted in code, so the same judgement always gives the same route:
+    one consistent candidate -> high, several -> medium, none -> low.
+    """
+    best_item_id: str | None
+    confidence: Literal["high", "medium", "low"]
+    reason: str
+
+
+def confidence_from(consistent: list[str]) -> str:
+    return "high" if len(consistent) == 1 else "medium" if consistent else "low"
 
 
 def item_categories() -> list[str]:
@@ -70,11 +87,14 @@ Only use information the student actually gave. Do not guess missing values."""
 
 MATCH_PROMPT = """You are the matching step of FindBack, a campus lost-and-found assistant.
 Compare what the student told us with the found items below (public fields only).
-Pick the single item that best fits, and say how sure you are.
-A clue the student does not remember is not evidence either way.
-A found location or date close to the student's is a fit; a different colour,
-brand or category is a conflict. Never claim certainty you do not have:
-the student and a staff member still have to confirm ownership."""
+For each candidate, decide whether it is consistent: no clue from the student
+conflicts with it. A different colour or brand is a conflict. A different kind
+of item is a conflict only if the student named a specific kind ("earbuds" vs
+"over-ear headphones"); a general word such as "earphones" fits every item of
+that category, and so does a student who is not sure which kind it was.
+A found location or date near the student's is not a conflict. A clue the
+student did not give is never a conflict.
+List every consistent candidate, then pick the one that fits best."""
 
 
 class LLMBrain:
@@ -94,7 +114,7 @@ class LLMBrain:
                          temperature=0)
         # function_calling also works with OpenAI-compatible providers.
         self._clues = llm.with_structured_output(Clues, method="function_calling", include_raw=True)
-        self._match = llm.with_structured_output(Match, method="function_calling", include_raw=True)
+        self._match = llm.with_structured_output(Judgement, method="function_calling", include_raw=True)
 
     @staticmethod
     def _unpack(out: dict) -> tuple[BaseModel, int]:
@@ -116,10 +136,14 @@ class LLMBrain:
             ("human", "Student's clues:\n" + json.dumps(clues, ensure_ascii=False)
              + "\n\nCandidates:\n" + json.dumps(candidates, ensure_ascii=False, indent=1)),
         ])
-        match, tokens = self._unpack(out)
-        if match.best_item_id not in {c["item_id"] for c in candidates}:
-            match.best_item_id = None  # the model named an item that was not offered
-        return match, tokens
+        judgement, tokens = self._unpack(out)
+        offered = [c["item_id"] for c in candidates]
+        # Keep only items that were offered (the model could name another one).
+        consistent = [i for i in offered if i in judgement.consistent_item_ids]
+        best = judgement.best_item_id if judgement.best_item_id in consistent else None
+        best = best or (consistent[0] if consistent else None)
+        return Match(best_item_id=best, confidence=confidence_from(consistent),
+                     reason=judgement.reason), tokens
 
 
 # ---------------------------------------------------------------------------
@@ -158,8 +182,8 @@ class RuleBrain:
         fitting = [c for c in candidates if not conflicts(c)]
         if not fitting:
             return Match(best_item_id=None, confidence="low", reason="no candidate fits"), 0
-        confidence = "high" if len(fitting) == 1 else "medium"
-        return Match(best_item_id=fitting[0]["item_id"], confidence=confidence,
+        return Match(best_item_id=fitting[0]["item_id"],
+                     confidence=confidence_from([c["item_id"] for c in fitting]),
                      reason=f"{len(fitting)} candidate(s) fit the clues"), 0
 
 

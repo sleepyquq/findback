@@ -8,7 +8,7 @@
     decide --ask------> ask --new clue--> search (at most MAX_ROUNDS questions)
                             --no answer--> decide
     decide --present--> present --confirmed--> submit_claim -> END
-                                --rejected---> decide
+                                --rejected---> match  (judge the remaining candidates)
     decide --save-----> save_case -> END         (no supported match: keep the case open)
 
 The graph, not the model, decides what happens next. The model only reads
@@ -252,7 +252,9 @@ def build_graph():
     g.add_conditional_edges("ask", lambda s: "new_clue" if s["pending_question"] in s["clues"] else "no_answer",
                             {"new_clue": "search", "no_answer": "decide"})
     g.add_conditional_edges("present", lambda s: "confirmed" if s["confirmed"] else "rejected",
-                            {"confirmed": "submit_claim", "rejected": "decide"})
+                            # After "not mine", judge the candidates that are left: each
+                            # rejection removes one, so this loop always ends.
+                            {"confirmed": "submit_claim", "rejected": "match"})
     g.add_edge("submit_claim", END)
     g.add_edge("save_case", END)
     return g.compile()
