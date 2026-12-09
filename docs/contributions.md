@@ -17,3 +17,6 @@ Team: LS, SJ, ZR, AS, ZB
 | 日期 | 成员 | 做了什么 | 文件 / 提交 |
 |---|---|---|---|
 | 2026-12-04 | ZR | 建仓库骨架 | 首次提交 |
+| 2026-12-08 | ZR | LangGraph 实现：状态图（load_memory → intake → search → match → decide → ask / present / save_case）、两轮上限、通过 langchain-mcp-adapters 接 MCP 服务、trace 记录 | `impl_langgraph/graph.py`、`brain.py`、`tools.py`、`runner.py` |
+| 2026-12-08 | ZR | 跨会话记忆演示（save_case / load_case 恢复线索、不重复提问） | `impl_langgraph/memory_demo.py` |
+| 2026-12-10 | ZR | 失败分析脚本（按 trace 自动归类失败原因）、单用例演示命令、各文件 References、贡献页草稿 | `impl_langgraph/failure_analysis.py`、`impl_langgraph/runner.py`、`docs/contribution_page.md` |
