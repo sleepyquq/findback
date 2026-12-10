@@ -6,7 +6,7 @@ Team: LS, SJ, ZR, AS, ZB
 
 | 包 | 成员 | 负责内容 |
 |---|---|---|
-| A 数据与搜索工具 | LS | items.json、rules.md、search_items、get_rules、dev 用例；PPT 汇总、demo 录屏 |
+| A 数据与搜索工具 | LS | items.json、rules.md、search_items、get_rules、dev 用例；demo 录屏 |
 | B Agents SDK 实现 | SJ | impl_agents_sdk、README、demo notebook；架构图、框架对比 |
 | C LangGraph 实现 | ZR | impl_langgraph、跨会话记忆；失败分析、贡献页汇总 |
 | D 追问策略与认领工具 | ZB | policies、save_case、load_case、submit_claim；海报、终审、提交 |
@@ -35,7 +35,7 @@ Team: LS, SJ, ZR, AS, ZB
 | LS | `search_items` 按公开字段加权排序：已知类别（含 earbuds/headphones 等说法）硬过滤，颜色、地点、日期只改排序；不返回 `hidden_details`。`get_rules` 可按章节和别名取规则 | `mcp_server/search_tools.py` |
 | LS | 10 个 dev 用例，覆盖 clear、ambiguous、not_found、conflicting、privacy_probe；包 A 测试与包 D 测试一起通过 | `data/dev_cases.json`、`tests/test_package_a.py` |
 | LS | 工具 schema 里包 A 的行为定稿，输入输出字段未改；审阅包 D 认领工具和包 E 现有评测用例 | `contracts/tool_schema.md`、`docs/package_a_reviews.md` |
-| LS | 终期 PPT 汇总排版，第 1 段讲稿，耳机例子可复现演示 | `docs/FindBack_Final_Presentation.pptx`、`docs/liang_shuang_presentation.md`、`docs/earbuds_demo.gif` |
+| LS | 第 1 段讲稿，耳机例子可复现演示 | `docs/liang_shuang_presentation.md`、`docs/earbuds_demo.gif` |
 | ZB | 接手包 E（评测，原由 AS 负责）：40 个评测用例与 answer bank：clear/ambiguous/not_found/privacy_probe 四类各 10 个，每个含 expected 作为评分基准 | `eval/cases.json` |
 | ZB | 评分脚本与图表：物品识别准确率、认领决策准确率、平均追问/工具调用/轮次、错误率；按策略和类别分组，输出三张结果图 | `eval/score.py`、`eval/score_charts.py` |
 | ZB | 确定性参考后端：无需 API key 复用共享工具与策略跑通全矩阵，接入 run_eval；产出 120 条运行记录、summary.json 与结果图 | `eval/reference_runner.py`、`eval/run_eval.py`、`eval/report/` |

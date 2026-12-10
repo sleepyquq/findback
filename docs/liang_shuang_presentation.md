@@ -2,11 +2,11 @@
 
 Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
 
-Slides: `docs/FindBack_Final_Presentation.pptx`, slides 1–6.
-Live backup: from the repository root, `python -m mcp_server.search_tools`.
-If the terminal fails, stay on slide 5. The same frames are in `docs/earbuds_demo.gif`.
+Live demo, from the repository root: `python -m mcp_server.search_tools`.
+If the terminal fails, play `FindBack_earbuds_demo.mov` on the Desktop.
+The same frames are in `docs/earbuds_demo.gif`.
 
-Student IDs on slide 2: Liang Shuang 1230027767, Sheng Jing 1230003777,
+Student IDs: Liang Shuang 1230027767, Sheng Jing 1230003777,
 Zhou Renhao 1230013909, An Sichen 1230018091, Zhou Bofan 1230003950.
 
 ## 时间
