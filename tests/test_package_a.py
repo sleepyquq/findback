@@ -23,6 +23,9 @@ from mcp_server.search_tools import (
 )
 from policies import MAX_ROUNDS, next_question
 
+# ---------------------------------------------------------------------------
+# Section: Helpers
+
 ROOT = Path(__file__).resolve().parent.parent
 HIDDEN_MARKERS = ("hidden_details", "claimed-record-marker", "left side of case", "student_id_last4")
 
@@ -100,6 +103,9 @@ def resolved_item(case: dict, policy: str) -> str | None:
         if question not in {"category", "color", "location", "date_lost"}:
             query = f"{query} {answer}"
 
+
+# ---------------------------------------------------------------------------
+# Section: Tests
 
 class CatalogueTests(unittest.TestCase):
     def test_thirty_records_and_three_claimed(self):

@@ -1,5 +1,7 @@
 # Campus Lost-and-Found Rules
 
+Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+
 These rules are what `get_rules` returns to the assistant. They describe the
 prototype, not a live university policy. Staff, not the assistant, decide
 ownership.

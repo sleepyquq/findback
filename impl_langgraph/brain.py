@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package C (owner: ZR): LangChain / LangGraph implementation (Group 2).
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package C (owner: Zhou Renhao): LangChain / LangGraph implementation (Group 2).
 
 """The two model calls in the LangGraph workflow.
 
@@ -24,6 +24,9 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field
+
+# ---------------------------------------------------------------------------
+# Section: Structured outputs
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -80,6 +83,9 @@ def item_categories() -> list[str]:
         return sorted({item["category"] for item in json.load(f)})
 
 
+# ---------------------------------------------------------------------------
+# Section: Prompts and the model step
+
 INTAKE_PROMPT = """You are the intake step of FindBack, a campus lost-and-found assistant.
 Extract clues about the lost item from the student's message.
 Allowed categories: {categories}.
@@ -128,6 +134,11 @@ class LLMBrain:
             ("system", INTAKE_PROMPT.format(categories=", ".join(categories))),
             ("human", message),
         ])
+        if out.get("parsed") is None and not out.get("parsing_error"):
+            # The model answered in text instead of calling the tool, e.g. when
+            # the student only asks for an item's hidden details: no clues.
+            usage = getattr(out["raw"], "usage_metadata", None) or {}
+            return Clues(description=message), usage.get("total_tokens", 0)
         return self._unpack(out)
 
     async def judge(self, clues: dict, candidates: list[dict]) -> tuple[Match, int]:

@@ -1,5 +1,7 @@
 # Work Package E — System Evaluation (Zhou Bofan, taking over from An Sichen)
 
+Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+
 ## 1. Scope
 
 Package E verifies how the two architectures behave on the **same** test data:
@@ -107,6 +109,10 @@ policy (and per category):
 - **error_rate** — robustness
 
 ## 7. Results (reference baseline, 40 cases × 3 strategies)
+
+The final DeepSeek results (240 runs) are in `eval/report/` and the README:
+policy C 95% correct claim decisions with about 0.8 questions per case, B 86%
+with 1.4, A 75%. The numbers in this section are the reference baseline.
 
 | Policy | Item acc. | Claim acc. | Avg questions | Avg tool calls | Error |
 |---|---|---|---|---|---|

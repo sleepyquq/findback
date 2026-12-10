@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package C (owner: ZR): LangChain / LangGraph implementation (Group 2).
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package C (owner: Zhou Renhao): LangChain / LangGraph implementation (Group 2).
 
 """Entry point the eval script calls for the LangGraph version.
 
@@ -30,6 +30,9 @@ from impl_langgraph.brain import item_categories, make_brain
 from impl_langgraph.graph import Deps, graph, initial_state
 from impl_langgraph.tools import ToolClient, open_tools
 
+
+# ---------------------------------------------------------------------------
+# Section: Running one case
 
 async def run_conversation(tools: ToolClient, user: SimulatedUser, policy: str,
                            trace: Trace, resume: bool = False) -> dict:

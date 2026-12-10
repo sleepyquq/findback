@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package C (owner: ZR): failure analysis from run records and traces.
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package C (owner: Zhou Renhao): failure analysis from run records and traces.
 
 """Find the failed runs and say why they failed, from the traces.
 
@@ -35,6 +35,9 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
+# ---------------------------------------------------------------------------
+# Section: Inputs
+
 ROOT = Path(__file__).resolve().parent.parent
 CASE_FILES = [ROOT / "eval" / "cases.json", ROOT / "data" / "dev_cases.json",
               ROOT / "impl_langgraph" / "test_cases.json"]
@@ -67,6 +70,9 @@ def load_records(paths: list[Path]) -> list[dict]:
             records += [json.loads(line) for line in f if line.strip()]
     return records
 
+
+# ---------------------------------------------------------------------------
+# Section: Failure tags
 
 def is_correct(record: dict, case: dict) -> bool:
     expected = case.get("expected", {})
@@ -133,8 +139,11 @@ def conversation(record: dict) -> list[str]:
     return lines
 
 
+# ---------------------------------------------------------------------------
+# Section: Report
+
 def analyse(records: list[dict], cases: dict[str, dict]) -> str:
-    out = ["# Failure analysis", ""]
+    out = ["# Failure analysis", "", "Team: LS, SJ, ZR, AS, ZB", ""]
     groups = defaultdict(list)
     for r in records:
         groups[(r.get("framework"), r.get("policy"))].append(r)
@@ -191,6 +200,9 @@ def analyse(records: list[dict], cases: dict[str, dict]) -> str:
         out.append("No failed runs.")
     return "\n".join(out) + "\n"
 
+
+# ---------------------------------------------------------------------------
+# Section: Command line
 
 def main() -> None:
     parser = argparse.ArgumentParser()

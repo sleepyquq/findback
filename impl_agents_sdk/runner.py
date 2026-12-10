@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package B (owner: SJ): OpenAI Agents SDK implementation (Group 1).
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package B (owner: Sheng Jing): OpenAI Agents SDK implementation (Group 1).
 
 """Entry point the eval script calls for the Agents SDK version.
 
@@ -54,6 +54,9 @@ from impl_agents_sdk.findback_agents import (
 )
 from policies import MAX_ROUNDS, next_question
 
+# ---------------------------------------------------------------------------
+# Section: Settings
+
 ROOT = Path(__file__).resolve().parent.parent
 
 QUESTION_TEXT = {
@@ -82,6 +85,9 @@ def _to_dict(result: object) -> dict:
     except (TypeError, json.JSONDecodeError):
         return {"error": text}
 
+
+# ---------------------------------------------------------------------------
+# Section: Tracing
 
 class TraceHooks(RunHooks[Conversation]):
     """Record every MCP tool call in the shared trace (contracts/run_output.md).
@@ -113,6 +119,9 @@ class TraceHooks(RunHooks[Conversation]):
         self.last_result[tool.name] = parsed
         self.trace.tool_result(tool.name, parsed)
 
+
+# ---------------------------------------------------------------------------
+# Section: The conversation loop
 
 class FindBackRun:
     """One conversation: state, agents and the code loop."""

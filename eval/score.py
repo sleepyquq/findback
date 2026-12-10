@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package E (ZB, taking over from AS): score evaluation runs and emit the result tables.
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package E (Zhou Bofan, taking over from An Sichen): score evaluation runs and emit the result tables.
 #
 # Usage:
 #   python -m eval.score                          # score all runs in eval/results/
@@ -32,6 +32,9 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+# ---------------------------------------------------------------------------
+# Section: Loading cases and run records
+
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "eval" / "results"
 CASES_PATH = ROOT / "eval" / "cases.json"
@@ -51,6 +54,9 @@ def load_records(results_dir: Path) -> list[dict]:
                 records.append(json.loads(line))
     return records
 
+
+# ---------------------------------------------------------------------------
+# Section: Metrics
 
 def _metrics(rows: list[dict], cases: dict[str, dict]) -> dict:
     n = len(rows)
@@ -120,6 +126,9 @@ def _score_group(records: list[dict], cases: dict[str, dict]) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# Section: Output and command line
+
 def _print_table(summary: dict) -> None:
     print(f"Scored {summary['total_records']} run records\n")
     hdr = f"{'framework':<12}{'policy':<8}{'n':>4}{'item_acc':>10}{'claim_acc':>11}{'avg_Q':>8}{'tokens':>9}{'latency':>9}{'err':>7}"
@@ -172,3 +181,9 @@ def _display(path: Path) -> str:
 
 if __name__ == "__main__":
     main()
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# [5] FindBack project proposal, BSAI408-02.
+# Python standard library documentation. https://docs.python.org/3/library/

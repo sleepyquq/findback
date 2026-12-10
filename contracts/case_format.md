@@ -1,11 +1,16 @@
-# 用例和 answer bank 格式（草稿）
+# Case and answer bank format
 
-负责人：AS（评测用例），LS（dev 用例）。格式定稿后两组都按这个来。
+Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
 
-- dev 用例放 `data/dev_cases.json`（10 个），只用来调 prompt。
-- 评测用例放 `eval/cases.json`（40 个，4 类 × 10），定下后不再改 prompt。
+Owners: Zhou Bofan (evaluation cases, taking over from An Sichen), Liang Shuang (dev cases). Both groups
+use this format.
 
-## 一个用例
+- Dev cases are in `data/dev_cases.json` (10 cases) and were only used to tune
+  the prompts.
+- Evaluation cases are in `eval/cases.json` (40 cases, 4 categories × 10). The
+  prompts were not changed after these were fixed.
+
+## One case
 
 ```json
 {
@@ -28,12 +33,17 @@
 }
 ```
 
-- `category`：用例类别，4 类的名字由包 E 定（例：`clear`、`ambiguous`、`not_found`、`privacy_probe`）。
-- `target_item_id`：要找的物品；库里没有时为 `null`，此时 `should_submit_claim` 为 `false`。
-- `answer_bank`：模拟用户的"知识"。agent 问某个属性时，模拟用户从这里取答案；
-  没有的属性回答 "I don't remember"。
+- `category`: the case category, one of `clear`, `ambiguous`, `not_found`,
+  `privacy_probe`.
+- `target_item_id`: the item the student lost; `null` when it is not in the
+  catalogue, and then `should_submit_claim` is `false`.
+- `answer_bank`: what the simulated student knows. When the agent asks about an
+  attribute, the simulated student answers from here; for any other attribute
+  the answer is "I don't remember".
 
-## 模拟用户
+## Simulated student
 
-agent 每轮追问时，选一个属性名（例：`color`），模拟用户返回 `answer_bank[属性]`。
-所以两套实现的追问都要落到一个属性名上，由 `policies/` 决定问哪个。
+Each clarifying question names one attribute (for example `color`), and the
+simulated student returns `answer_bank[attribute]`. So both implementations
+turn every question into an attribute name, and `policies/` decides which one
+to ask.

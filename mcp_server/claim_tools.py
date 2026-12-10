@@ -27,6 +27,9 @@ from typing import Any
 
 from mcp_server.search_tools import load_items
 
+# ---------------------------------------------------------------------------
+# Section: State storage
+
 _DEFAULT_STATE_DIR = Path(__file__).resolve().parent / "state"
 _LOCK = threading.RLock()
 _PRIVATE_CASE_KEYS = {
@@ -83,6 +86,9 @@ def _write_store(filename: str, payload: dict) -> None:
             temporary_path.unlink(missing_ok=True)
 
 
+# ---------------------------------------------------------------------------
+# Section: Validation
+
 def _clean_identifier(value: Any, field: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{field} is required")
@@ -136,6 +142,9 @@ def _normalise_case(case: Any) -> dict:
 def _error(message: str) -> dict:
     return {"error": message}
 
+
+# ---------------------------------------------------------------------------
+# Section: save_case and load_case
 
 def save_case(user_id: str, case: dict, case_id: str | None = None) -> dict:
     """Persist a case, preserving owner isolation and stable case IDs."""
@@ -202,6 +211,9 @@ def load_case(user_id: str, case_id: str | None = None) -> dict:
     except (ValueError, RuntimeError, OSError, TypeError):
         return {"case_id": None}
 
+
+# ---------------------------------------------------------------------------
+# Section: submit_claim
 
 def _normalise_answer(value: Any) -> str | None:
     if value is None or isinstance(value, (dict, list, bool)):
@@ -296,3 +308,9 @@ def submit_claim(request_id: str, user_id: str, item_id: str,
         return {"status": "rejected", "claim_id": None, "reason": str(exc)}
     except (RuntimeError, OSError, TypeError):
         return {"status": "rejected", "claim_id": None, "reason": "claim could not be submitted"}
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
+# Python standard library documentation. https://docs.python.org/3/library/

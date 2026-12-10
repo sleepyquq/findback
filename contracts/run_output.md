@@ -1,10 +1,13 @@
-# 运行输出和 trace 格式（草稿）
+# Run output and trace format
 
-负责人：AS。两套实现跑完每个用例都按这个格式输出，评测脚本只读这个格式。
+Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
 
-## 运行记录
+Owner: Zhou Bofan (taking over from An Sichen). Both implementations write one record per
+case in this format, and the evaluation scripts read only this format.
 
-每个对话一行，写进 `eval/results/<run_id>.jsonl`：
+## Run record
+
+One line per conversation in `eval/results/<run_id>.jsonl`:
 
 ```json
 {
@@ -25,14 +28,15 @@
 }
 ```
 
-- `framework`：`agents_sdk` 或 `langgraph`
-- `policy`：`A`、`B` 或 `C`
-- `repeat`：第几次重复（1–3）
-- `claim_status`：`submit_claim` 最后返回的 `status`；没调用则为 `null`
+- `framework`: `agents_sdk` or `langgraph`
+- `policy`: `A`, `B` or `C`
+- `repeat`: the repeat number (1-3)
+- `claim_status`: the last `status` returned by `submit_claim`; `null` if it
+  was not called
 
-## trace
+## Trace
 
-按时间顺序的事件列表：
+A list of events in time order:
 
 ```json
 [
@@ -45,5 +49,5 @@
 ]
 ```
 
-`type` 取值：`user`、`agent`、`question`、`tool_call`、`tool_result`。
-用 `eval/tracing.py` 里的 `Trace` 记录，不要各写各的。
+`type` is one of `user`, `agent`, `question`, `tool_call`, `tool_result`.
+Both implementations record events with `Trace` in `eval/tracing.py`.

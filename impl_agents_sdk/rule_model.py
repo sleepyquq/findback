@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package B (owner: SJ): OpenAI Agents SDK implementation (Group 1).
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package B (owner: Sheng Jing): OpenAI Agents SDK implementation (Group 1).
 
 """Keyword stand-in for the chat model. Development only.
 
@@ -17,6 +17,9 @@ import uuid
 from agents import ModelResponse, Usage
 from agents.models.interface import Model
 from agents.testing import assistant_message, function_call
+
+# ---------------------------------------------------------------------------
+# Section: Keyword rules
 
 SYNONYMS = {
     "earbuds": "earphones", "earbud": "earphones", "earphones": "earphones",
@@ -52,6 +55,9 @@ def _json_in(text: str) -> dict:
     start = text.find("{")
     return json.loads(text[start:]) if start >= 0 else {}
 
+
+# ---------------------------------------------------------------------------
+# Section: Model interface
 
 class RuleModel(Model):
     async def get_response(self, system_instructions, input, model_settings, tools,
@@ -124,3 +130,8 @@ class RuleModel(Model):
                    if i["item_id"] not in rejected and not conflicts(i)]
         return {"consistent_item_ids": fitting, "best_item_id": fitting[0] if fitting else None,
                 "reason": f"{len(fitting)} candidate(s) fit the clues"}
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# [2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python

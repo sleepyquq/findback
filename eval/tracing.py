@@ -1,11 +1,14 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package E (owner: AS): shared trace recorder. Format: contracts/run_output.md
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package E (Zhou Bofan, taking over from An Sichen): shared trace recorder. Format: contracts/run_output.md
 
 """Both implementations record their steps with this class, so traces look the same."""
 
 import time
 
+
+# ---------------------------------------------------------------------------
+# Section: Trace recorder
 
 class Trace:
     def __init__(self):
@@ -33,3 +36,8 @@ class Trace:
 
     def elapsed(self) -> float:
         return round(time.perf_counter() - self.start, 3)
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# Python standard library documentation. https://docs.python.org/3/library/

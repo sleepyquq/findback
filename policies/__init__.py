@@ -23,6 +23,9 @@ from collections import Counter
 from math import log2
 from typing import Any
 
+# ---------------------------------------------------------------------------
+# Section: Settings
+
 MAX_ROUNDS = 2
 FIXED_ORDER = ("color", "location", "date_lost", "brand")
 # These fields exist on found-item records and can be compared directly with
@@ -31,6 +34,9 @@ FIXED_ORDER = ("color", "location", "date_lost", "brand")
 # are deliberately excluded from adaptive candidate splitting.
 ADAPTIVE_FIELDS = ("color", "brand", "category")
 
+
+# ---------------------------------------------------------------------------
+# Section: Entropy
 
 def _normalise(value: Any) -> str | None:
     """Return a comparable non-empty string for an item attribute."""
@@ -56,6 +62,9 @@ def _entropy(candidates: list[dict], attribute: str) -> float | None:
         return None
     return -sum((count / total) * log2(count / total) for count in counts.values())
 
+
+# ---------------------------------------------------------------------------
+# Section: Policy choice
 
 def next_question(policy: str, candidates: list[dict], asked: list[str]) -> str | None:
     """Return the next attribute to ask, or ``None`` when the policy stops.
@@ -93,3 +102,8 @@ def next_question(policy: str, candidates: list[dict], asked: list[str]) -> str 
     if not scored:
         return None
     return max(scored)[2]
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# [8] C. E. Shannon. A Mathematical Theory of Communication. 1948 (entropy, policy C).

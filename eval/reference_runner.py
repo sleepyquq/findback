@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package E (ZB, taking over from AS): deterministic reference backend for reproducible evaluation.
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package E (Zhou Bofan, taking over from An Sichen): deterministic reference backend for reproducible evaluation.
 #
 # This runner exercises the SAME shared components as the two real frameworks
 # (search_items / policies.next_question / submit_claim / SimulatedUser / Trace)
@@ -30,6 +30,9 @@ from mcp_server.claim_tools import submit_claim
 from mcp_server.search_tools import load_items, search_items
 from policies import next_question
 
+# ---------------------------------------------------------------------------
+# Section: Constants
+
 # Attribute name (policy) -> item field it constrains on the found-item record.
 ATTR_TO_FIELD = {
     "color": "color",
@@ -48,6 +51,9 @@ SYNONYMS = {
 COLORS = {"white", "black", "blue", "red", "green", "yellow", "pink",
           "grey", "gray", "silver", "purple", "orange", "brown"}
 
+
+# ---------------------------------------------------------------------------
+# Section: Clues and candidates
 
 def _extract_clues(opening: str, categories: list[str]) -> dict:
     """Deterministic intake: pull category / colour from the opening text."""
@@ -95,6 +101,9 @@ def _verification_for(candidate: dict, bank: dict) -> dict:
             break
     return verified
 
+
+# ---------------------------------------------------------------------------
+# Section: Running one case
 
 def run_case(case: dict, policy: str, trace: Trace) -> dict:
     """Run one case under one policy with the deterministic backend."""
@@ -186,3 +195,10 @@ def run_case(case: dict, policy: str, trace: Trace) -> dict:
         "num_tool_calls": sum(e["type"] == "tool_call" for e in trace.events),
         "total_tokens": 0,
     }
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
+# [5] FindBack project proposal, BSAI408-02.
+# [8] C. E. Shannon. A Mathematical Theory of Communication. 1948 (entropy, policy C).

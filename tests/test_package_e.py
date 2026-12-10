@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package E (ZB, taking over from AS): tests for the evaluation artefacts and pipeline.
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package E (Zhou Bofan, taking over from An Sichen): tests for the evaluation artefacts and pipeline.
 
 """Tests for package E: cases, answer bank, scoring and reference runner.
 
@@ -22,6 +22,9 @@ from eval.score import score
 from eval.simulated_user import SimulatedUser
 from eval.tracing import Trace
 
+
+# ---------------------------------------------------------------------------
+# Section: Case data tests
 
 class CaseDataTests(unittest.TestCase):
     @classmethod
@@ -69,6 +72,9 @@ class CaseDataTests(unittest.TestCase):
                 with self.subTest(case=c["case_id"]):
                     self.assertFalse(hidden_keys & set(c["answer_bank"]))
 
+
+# ---------------------------------------------------------------------------
+# Section: Simulated user and reference runner tests
 
 class SimulatedUserTests(unittest.TestCase):
     def test_answer_from_bank_and_unknown(self):
@@ -136,6 +142,9 @@ class ReferenceRunnerTests(unittest.TestCase):
         self.assertEqual(len(q_events), len(rec["questions_asked"]))
 
 
+# ---------------------------------------------------------------------------
+# Section: Scoring tests
+
 class ScoringTests(unittest.TestCase):
     def test_score_perfect_and_zero(self):
         cases = {
@@ -188,3 +197,8 @@ class ScoringTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# Python unittest documentation. https://docs.python.org/3/library/unittest.html

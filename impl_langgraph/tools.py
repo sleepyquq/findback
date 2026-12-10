@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package C (owner: ZR): LangChain / LangGraph implementation (Group 2).
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package C (owner: Zhou Renhao): LangChain / LangGraph implementation (Group 2).
 
 """Access to the five FindBack tools for the LangGraph workflow.
 
@@ -23,6 +23,9 @@ from pathlib import Path
 from typing import Awaitable, Callable
 
 from eval.tracing import Trace
+
+# ---------------------------------------------------------------------------
+# Section: Tool client
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -60,6 +63,9 @@ def _message_to_dict(message) -> dict:
     except (TypeError, json.JSONDecodeError):
         return {"error": str(content)}
 
+
+# ---------------------------------------------------------------------------
+# Section: Tool back ends
 
 @asynccontextmanager
 async def mcp_tools(trace: Trace):

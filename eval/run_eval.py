@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package E (owner: AS): run every case under every condition and save run records.
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package E (Zhou Bofan, taking over from An Sichen): run every case under every condition and save run records.
 #
 # Usage:
 #   python -m eval.run_eval --framework reference --policies A B C --repeats 1
@@ -19,6 +19,9 @@ from datetime import date
 from pathlib import Path
 
 from eval.tracing import Trace
+
+# ---------------------------------------------------------------------------
+# Section: Runners
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,6 +47,9 @@ def get_runner(framework: str):
         return run_case
     raise ValueError(f"unknown framework: {framework}")
 
+
+# ---------------------------------------------------------------------------
+# Section: Command line
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -79,3 +85,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# [5] FindBack project proposal, BSAI408-02.
+# Python standard library documentation. https://docs.python.org/3/library/

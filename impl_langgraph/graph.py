@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package C (owner: ZR): LangChain / LangGraph implementation (Group 2).
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package C (owner: Zhou Renhao): LangChain / LangGraph implementation (Group 2).
 
 """The FindBack workflow as a LangGraph state graph [3].
 
@@ -240,6 +240,7 @@ def _case_record(state: State, status: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Section: Building the graph
 
 def build_graph():
     g = StateGraph(State, context_schema=Deps)

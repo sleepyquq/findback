@@ -383,7 +383,7 @@
     "case_id": "E021",
     "category": "not_found",
     "user_id": "U021",
-    "opening": "I lost a red water bottle in the library",
+    "opening": "I lost a red pencil case in the library",
     "target_item_id": null,
     "answer_bank": {},
     "expected": {
@@ -395,7 +395,7 @@
     "case_id": "E022",
     "category": "not_found",
     "user_id": "U022",
-    "opening": "my green umbrella is missing near the gym",
+    "opening": "my green backpack is missing near the gym",
     "target_item_id": null,
     "answer_bank": {},
     "expected": {
@@ -431,7 +431,7 @@
     "case_id": "E025",
     "category": "not_found",
     "user_id": "U025",
-    "opening": "my pink water bottle disappeared at the gym",
+    "opening": "my pink hair clip disappeared at the gym",
     "target_item_id": null,
     "answer_bank": {},
     "expected": {
@@ -443,7 +443,7 @@
     "case_id": "E026",
     "category": "not_found",
     "user_id": "U026",
-    "opening": "I lost a blue umbrella, not the card, an actual umbrella",
+    "opening": "I lost a blue USB drive, not a card, an actual USB drive",
     "target_item_id": null,
     "answer_bank": {},
     "expected": {

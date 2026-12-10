@@ -1,6 +1,6 @@
 # FindBack: OpenAI Agents SDK implementation (Group 1)
 
-Team: LS, SJ, ZR, AS, ZB
+Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
 
 Package B. The FindBack workflow built with the OpenAI Agents SDK [2] on the
 shared MCP server [1], the shared policy module (`policies/`) and the shared
@@ -81,9 +81,9 @@ policies.
 Dev case D001 and the six cases in `impl_langgraph/test_cases.json`, policies
 A/B/C, two repeats each, model `gpt-4.1-mini` (OpenAI, temperature 0). The
 LangGraph version was run on the same cases with the same model for
-comparison. The team model for the evaluation is not fixed yet. GPT-5-family
-reasoning models only accept the default temperature, and both versions set
-`temperature=0`.
+comparison. (GPT-5-family reasoning models only accept the default
+temperature, and both versions set `temperature=0`.) The final evaluation
+uses DeepSeek `deepseek-flash`; see the main README.
 
 | Policy | Runs | Correct | Failures |
 |---|---|---|---|
@@ -111,8 +111,7 @@ the tool and one more after its result, and every call resends that agent's
 instructions and tool schemas. The LangGraph version calls the tools from
 graph nodes and writes the replies from templates, so the model only extracts
 clues and judges candidates. Part of the cost gap comes from this design
-choice, not from the frameworks themselves: say so in the framework
-comparison. Latency includes starting the MCP server for each case.
+choice, not from the frameworks themselves. Latency includes starting the MCP server for each case.
 
 ## Known limits
 

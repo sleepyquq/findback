@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package C (owner: ZR): cross-session memory demo for the LangGraph version.
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package C (owner: Zhou Renhao): cross-session memory demo for the LangGraph version.
 
 """Cross-session memory: a student leaves without a match and comes back later.
 
@@ -31,6 +31,9 @@ import uuid
 from eval.simulated_user import SimulatedUser
 from eval.tracing import Trace
 
+# ---------------------------------------------------------------------------
+# Section: Demo settings
+
 USER_ID = f"U_DEMO_{uuid.uuid4().hex[:6]}"  # new student per run
 TARGET = "IT001"
 
@@ -42,10 +45,13 @@ SESSION_1 = {
 }
 SESSION_2 = {
     "case_id": "MEM-2", "user_id": USER_ID, "target_item_id": TARGET,
-    "opening": "Hi, I'm back. I remember now: they were white.",
+    "opening": "Hi, I'm back. I remember now: they were white Apple earbuds.",
     "answer_bank": {"color": "white"},
 }
 
+
+# ---------------------------------------------------------------------------
+# Section: Two sessions
 
 def show(title: str, trace: Trace, final: dict) -> None:
     from impl_langgraph.runner import print_conversation

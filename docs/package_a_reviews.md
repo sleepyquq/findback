@@ -46,6 +46,12 @@ policies can finish.
 
 ## Package E
 
+Update: these notes were written before the evaluation was merged. The 40
+cases are now in `eval/cases.json`; the not-found cases E021, E022, E025 and
+E026 were changed to name objects that are not in the catalogue, and in the
+final runs (`eval/report/`) every clear and not-found case is correct under
+all three policies.
+
 On `main`, `eval/cases.json` is still the single placeholder E001, a copy of
 D001. The 40-case file, the reference runner and the charts are on
 `package-e-zhou-bofan` (pull request 10), not merged yet. I ran that runner

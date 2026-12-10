@@ -1,5 +1,5 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
 # Shared: the local MCP server that exposes the five FindBack tools.
 # Run: python -m mcp_server.server   (stdio transport)
 
@@ -16,6 +16,9 @@ from mcp_server import claim_tools, search_tools
 
 mcp = FastMCP("findback")
 
+
+# ---------------------------------------------------------------------------
+# Section: MCP tools
 
 @mcp.tool()
 def search_items(query: str, category: str | None = None, color: str | None = None,
@@ -50,5 +53,13 @@ def submit_claim(request_id: str, user_id: str, item_id: str,
     return claim_tools.submit_claim(request_id, user_id, item_id, verification, confirmed)
 
 
+# ---------------------------------------------------------------------------
+# Section: Entry point
+
 if __name__ == "__main__":
     mcp.run()
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk

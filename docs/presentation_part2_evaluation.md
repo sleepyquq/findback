@@ -1,7 +1,11 @@
 # Presentation Part 2: Evaluation (4 min) & Poster Text
 
-Speaker: to be confirmed. Written by Zhou Bofan (Package E, System Evaluation).
-The final ~20 s reserve one question to the audience, as required.
+Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+
+Speaker: An Sichen. Written by Zhou Bofan (Package E, System Evaluation).
+The numbers below are the final DeepSeek runs in `eval/report/`. The script
+read in the talk is the speaker notes of slides 13-15 in
+`FindBack_Final_Presentation.pptx`; the audience question is on slide 7.
 
 ---
 
@@ -33,45 +37,29 @@ six cells in the evaluation matrix — and each run writes a structured record:
 the final item, the claim status, which attributes were asked about, number of
 turns and tool calls, latency, and a full **trace** of what happened.
 
-Scoring checks two things: did the system identify the right item, and did it
-make the right claim decision. For a claim to count as correct it must actually
-pass validation — meaning the assistant collected a genuine hidden verification
-detail rather than guessing. Traces are shared with Zhou Renhao for the failure
-analysis, so everyone looks at the same event format."
+Scoring checks the claim decision: a claim should be submitted when the
+student's item is in the catalogue, and the case saved when it is not. We also
+check every submitted claim: none was for a wrong item. Traces are shared with
+Zhou Renhao for the failure analysis, so everyone looks at the same event
+format."
 
 ### [Results — ≈90 s]
 
-"Here is what the evaluation shows. Strategy B, the fixed-order asker, is the
-most accurate — a hundred percent on both item identification and claim
-decisions — because it always collects colour and location, but it pays for it:
-two questions per case.
+"All 240 runs use DeepSeek `deepseek-flash` at temperature 0. Policy A, with no
+question, makes 75 percent correct claim decisions. Policy B, the fixed order,
+makes 85 to 88 percent and asks about 1.4 questions per case. Policy C, the
+best split, makes 95 percent in both frameworks with about 0.8 questions.
 
-Strategy A asks nothing. It still finds the right item about 80 percent of the
-time, but because it never gathers a verification detail it can only submit a
-valid claim 70 percent of the time, and it handles privacy probes poorly.
+Every miss is an ambiguous case. On the ten ambiguous cases A gets none right,
+B four or five, and C eight. Clear, not-found and privacy-probe cases are
+correct under every policy. Most failures are 'found, not claimed': the right
+item was there, but more than one item still fit after two questions, so the
+case was saved instead of guessed."
 
-Strategy C is the interesting one. It uses **information entropy** to ask the
-single attribute that best separates the remaining candidates. It reaches the
-same hundred-percent claim accuracy as B while asking only about 0.4 questions
-per case — roughly **five times fewer questions** — and it refuses the privacy
-probes more sensibly than A. The trade-off is a slightly lower item accuracy on
-the hardest cases.
+### [Closing — ≈20 s]
 
-The takeaway: adaptive questioning gives us most of the accuracy of a fixed
-script at a fraction of the conversational cost."
-
-### [Conclusion + audience question — ≈30 s]
-
-"One caveat: these numbers are from a deterministic reference backend that runs
-the same shared tools and policies with a fixed stand-in for the language
-model, so the whole matrix is reproducible without an API key. The pipeline is
-ready — running the real Agents SDK and LangGraph backends just needs the API
-configuration. That's the evaluation."
-
-**[Question to the audience, ~20 s]**
-"To check I was clear: which strategy reaches the same claim accuracy as B but
-asks about five times fewer questions — and what does it use to decide what to
-ask?"
+"No claim was submitted for a wrong item, and no hidden detail was shown. Zhou
+Bofan now compares the two frameworks."
 
 ---
 
@@ -86,27 +74,26 @@ ask?"
   × 2 frameworks (Agents SDK, LangGraph) = 6 cells.
 - **Simulated user.** Answers each question from the answer bank, else
   "I don't remember"; confirms only their own lost item.
-- **Metrics.** Item-ID accuracy; claim-decision accuracy (a claim counts only
-  if it passes hidden-detail validation); average questions, tool calls and
-  turns; error rate.
-- **Reproducibility.** Deterministic reference backend exercises the same
-  shared tools/policies without an API key; real LLM runs use the same script.
+- **Metrics.** Claim-decision accuracy; item accuracy; average questions,
+  tool calls, tokens and seconds per conversation; error rate.
+- **Runs.** DeepSeek `deepseek-flash`, temperature 0, one run per case and
+  condition (240 runs, 0 errors). A deterministic reference backend runs the
+  same matrix without an API key (`eval/report/reference/`).
 
 ### Results (for PPT + poster)
 
-| Strategy | Item acc. | Claim acc. | Avg questions |
-|---|---|---|---|
-| A — no question | 80% | 70% | 0.00 |
-| B — fixed order | 100% | 100% | 2.00 |
-| C — entropy adaptive | 88% | 100% | 0.38 |
+| Framework | Policy | Claim correct | Questions | Tokens | Seconds |
+|---|---|---|---|---|---|
+| Agents SDK | A | 75% | 0.0 | 5,767 | 6.6 |
+| Agents SDK | B | 88% | 1.4 | 7,993 | 7.4 |
+| Agents SDK | C | 95% | 0.7 | 8,526 | 7.8 |
+| LangGraph | A | 75% | 0.0 | 1,802 | 5.7 |
+| LangGraph | B | 85% | 1.4 | 2,443 | 5.7 |
+| LangGraph | C | 95% | 0.9 | 2,545 | 5.5 |
 
-- B is most accurate; A is cheapest but misses validation and privacy cases.
-- **C matches B's claim accuracy using ~5× fewer questions** — the efficiency
-  winner.
-- All three handle clear / ambiguous cases; the differences appear on
-  not_found and privacy_probe.
-- Figures: `chart_accuracy.png`, `chart_efficiency.png`,
-  `chart_by_category.png`.
-
-*(Numbers are the reproducible reference baseline; regenerate with the real
-frameworks before final submission.)*
+- C is the most accurate and asks fewer questions than B.
+- Every miss is an ambiguous case; the other three categories are 100%.
+- The two frameworks reach the same decision in 119 of 120 paired runs; the
+  Agents SDK uses about 3.3 times the tokens.
+- Figures: `eval/report/chart_accuracy.png`, `chart_efficiency.png`,
+  `chart_by_category.png`, `chart_frameworks.png`.

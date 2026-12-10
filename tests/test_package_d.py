@@ -19,6 +19,9 @@ from mcp_server import claim_tools
 from policies import MAX_ROUNDS, next_question
 
 
+# ---------------------------------------------------------------------------
+# Section: Policy tests
+
 class PolicyTests(unittest.TestCase):
     def test_policy_a_never_asks(self):
         self.assertIsNone(next_question("A", [{"color": "white"}, {"color": "black"}], []))
@@ -50,6 +53,9 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             next_question("D", [], [])
 
+
+# ---------------------------------------------------------------------------
+# Section: Claim tool tests
 
 class ClaimToolTests(unittest.TestCase):
     def setUp(self):
@@ -149,3 +155,8 @@ class ClaimToolTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# Python unittest documentation. https://docs.python.org/3/library/unittest.html

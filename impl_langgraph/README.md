@@ -1,8 +1,8 @@
 # FindBack: LangGraph implementation (Group 2)
 
-Team: LS, SJ, ZR, AS, ZB
+Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
 
-Package C, owner ZR. The FindBack workflow built with LangGraph [3] on the
+Package C, owner Zhou Renhao. The FindBack workflow built with LangGraph [3] on the
 shared MCP server [1, 4], the shared policy module (`policies/`) and the
 shared simulated user (`eval/simulated_user.py`).
 
@@ -17,7 +17,6 @@ shared simulated user (`eval/simulated_user.py`).
 | `memory_demo.py` | Cross-session memory demo (`save_case` / `load_case`) |
 | `failure_analysis.py` | Finds failed runs in `eval/results/` and tags the cause from the trace |
 | `test_cases.json` | Six self-test cases (S1–S6) used while developing this package |
-| `DEMO_NOTES_zh.md` | Speaker notes for code demo part 2 (not part of the submitted code) |
 
 ## Workflow
 

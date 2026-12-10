@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package E (ZB, taking over from AS): produce the evaluation charts from summary.json.
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package E (Zhou Bofan, taking over from An Sichen): produce the evaluation charts from summary.json.
 #
 # Usage:
 #   python -m eval.score_charts
@@ -22,6 +22,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+# ---------------------------------------------------------------------------
+# Section: Settings
+
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "eval" / "results"
 
@@ -32,6 +35,9 @@ COLORS = {"A": "#4C72B0", "B": "#DD8452", "C": "#55A868"}
 def load_summary(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
+
+# ---------------------------------------------------------------------------
+# Section: Charts
 
 def chart_accuracy(summary: dict, out_dir: Path) -> Path:
     policies = sorted(summary["policies"])
@@ -148,6 +154,9 @@ def chart_frameworks(summary: dict, out_dir: Path) -> Path | None:
     return path
 
 
+# ---------------------------------------------------------------------------
+# Section: Command line
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--summary", default=str(RESULTS_DIR / "summary.json"))
@@ -165,3 +174,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ---------------------------------------------------------------------------
+# References
+# Numbers follow README.md.
+# [7] matplotlib. https://matplotlib.org

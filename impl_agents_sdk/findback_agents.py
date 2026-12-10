@@ -1,6 +1,6 @@
 # FindBack
-# Team: LS, SJ, ZR, AS, ZB
-# Package B (owner: SJ): OpenAI Agents SDK implementation (Group 1).
+# Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+# Package B (owner: Sheng Jing): OpenAI Agents SDK implementation (Group 1).
 
 """The three FindBack agents, built with the OpenAI Agents SDK [2].
 
