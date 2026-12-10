@@ -36,3 +36,7 @@ Team: LS, SJ, ZR, AS, ZB
 | LS | 10 个 dev 用例，覆盖 clear、ambiguous、not_found、conflicting、privacy_probe；包 A 测试与包 D 测试一起通过 | `data/dev_cases.json`、`tests/test_package_a.py` |
 | LS | 工具 schema 里包 A 的行为定稿，输入输出字段未改；审阅包 D 认领工具和包 E 现有评测用例 | `contracts/tool_schema.md`、`docs/package_a_reviews.md` |
 | LS | 终期 PPT 汇总排版，第 1 段讲稿，耳机例子可复现演示 | `docs/FindBack_Final_Presentation.pptx`、`docs/liang_shuang_presentation.md`、`docs/earbuds_demo.gif` |
+| ZB | 接手包 E（评测，原由 AS 负责）：40 个评测用例与 answer bank：clear/ambiguous/not_found/privacy_probe 四类各 10 个，每个含 expected 作为评分基准 | `eval/cases.json` |
+| ZB | 评分脚本与图表：物品识别准确率、认领决策准确率、平均追问/工具调用/轮次、错误率；按策略和类别分组，输出三张结果图 | `eval/score.py`、`eval/score_charts.py` |
+| ZB | 确定性参考后端：无需 API key 复用共享工具与策略跑通全矩阵，接入 run_eval；产出 120 条运行记录、summary.json 与结果图 | `eval/reference_runner.py`、`eval/run_eval.py`、`eval/report/` |
+| ZB | 评测实现说明、4 分钟答辩讲稿（含观众提问）、PPT 与海报的 Methods/Results 文本 | `docs/package_e_implementation.md`、`docs/presentation_part2_evaluation.md`、`docs/contribution_entry_zhou_bofan_package_e.md` |

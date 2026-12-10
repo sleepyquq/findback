@@ -3,13 +3,14 @@
 # Package E (owner: AS): run every case under every condition and save run records.
 #
 # Usage:
-#   python -m eval.run_eval --framework fake                     # test the pipeline, no API calls
+#   python -m eval.run_eval --framework reference --policies A B C --repeats 1
 #   python -m eval.run_eval --framework agents_sdk --policies A B C --repeats 3
 #   python -m eval.run_eval --framework langgraph --cases data/dev_cases.json --repeats 1
 
 """Eval runner. Output format: contracts/run_output.md
 
-TODO(AS): scoring and charts (a separate score.py is fine).
+Use --framework reference for a deterministic, no-API-key run over the full
+matrix. Scoring and charts live in eval/score.py.
 """
 
 import argparse
@@ -32,6 +33,9 @@ def fake_run_case(case: dict, policy: str, trace: Trace) -> dict:
 def get_runner(framework: str):
     if framework == "fake":
         return fake_run_case
+    if framework == "reference":
+        from eval.reference_runner import run_case
+        return run_case
     if framework == "agents_sdk":
         from impl_agents_sdk.runner import run_case
         return run_case
@@ -43,7 +47,7 @@ def get_runner(framework: str):
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--framework", required=True, choices=["fake", "agents_sdk", "langgraph"])
+    parser.add_argument("--framework", required=True, choices=["fake", "reference", "agents_sdk", "langgraph"])
     parser.add_argument("--policies", nargs="+", default=["A", "B", "C"])
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--cases", default=str(ROOT / "eval" / "cases.json"))
