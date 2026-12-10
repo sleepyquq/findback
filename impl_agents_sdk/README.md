@@ -76,6 +76,54 @@ same final item, claim status, questions and number of turns on D001 and the
 self-test cases S1–S6 (`impl_langgraph/test_cases.json`) under all three
 policies.
 
+## Self-test with a real model (2026-12-10)
+
+Dev case D001 and the six cases in `impl_langgraph/test_cases.json`, policies
+A/B/C, two repeats each, model `gpt-4.1-mini` (OpenAI, temperature 0). The
+LangGraph version was run on the same cases with the same model for
+comparison. The team model for the evaluation is not fixed yet. GPT-5-family
+reasoning models only accept the default temperature, and both versions set
+`temperature=0`.
+
+| Policy | Runs | Correct | Failures |
+|---|---|---|---|
+| A | 14 | 10 | S3, S5: two candidates fit and policy A asks nothing, so the case is saved |
+| B | 14 | 12 | S3: the student remembers nothing, so no question can separate the candidates |
+| C | 14 | 12 | S3: as above |
+
+- In all 42 runs this version and the LangGraph version gave the same final
+  item, claim status, questions and number of turns. Both repeats gave the
+  same result for every case, and no run crashed.
+- These are the same results the LangGraph version got with DeepSeek
+  (`impl_langgraph/README.md`).
+
+Cost per conversation, over the same 42 runs:
+
+| | Agents SDK (this version) | LangGraph |
+|---|---|---|
+| Tokens, mean (range) | 2,916 (2,361–4,474) | 755 (339–1,334) |
+| Latency, mean (range) | 7.4 s (5.7–11.0 s) | 2.7 s (1.4–4.4 s) |
+| Model calls, one search, no question | 5 (intake 1, search 2, claim 2) | 2 (clues 1, judgement 1) |
+
+Here the agents call the MCP tools themselves and write the reply to the
+student, so the search and claim agents each need one model call to choose
+the tool and one more after its result, and every call resends that agent's
+instructions and tool schemas. The LangGraph version calls the tools from
+graph nodes and writes the replies from templates, so the model only extracts
+clues and judges candidates. Part of the cost gap comes from this design
+choice, not from the frameworks themselves: say so in the framework
+comparison. Latency includes starting the MCP server for each case.
+
+## Known limits
+
+- `verification` in `submit_claim` holds the clues the student gave, as in the
+  LangGraph version. The agents never see `hidden_details`, so they cannot ask
+  a verification question. With package D's claim tools (branch
+  `package-d-zhou-bofan`), a claim needs at least one correct hidden-detail
+  answer, so every claim in both versions is rejected. Fixing this needs a way
+  for the agent to learn which verification question to ask, which is a
+  change to `contracts/tool_schema.md`.
+
 ## References
 
 Numbers follow the main README.
