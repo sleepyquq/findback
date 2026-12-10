@@ -28,3 +28,5 @@ Team: LS, SJ, ZR, AS, ZB
 | 2026-12-10 | ZB | 新增 13 项 Package D 自动化测试（策略/两轮上限/持久化/用户隔离/确认/去重/核验/隐私），全部通过；完成跨进程重启的跨会话记忆验证 | `tests/test_package_d.py` |
 | 2026-12-10 | ZB | Package D 实现说明与答辩讲稿（2 分钟结论 + 2 分钟海报） | `docs/package_d_implementation.md`、`docs/zhou_bofan_presentation.md` |
 | 2026-12-10 | ZR | Agents SDK 实现（包 B）：intake / search / claim 三个 agent，共用一个 MCP 服务（按 agent 过滤工具），submit_claim 输入护栏，SQLiteSession 会话内记忆，RunHooks 写 trace；路由规则与 LangGraph 版一致；关键词替身模型用于无 key 开发 | `impl_agents_sdk/` |
+| 2026-12-10 | SJ | Agents SDK 实现（包 B）：intake / search / claim 三个 agent，共用一个 MCP 服务（按 agent 过滤工具），submit_claim 输入护栏，SQLiteSession 会话内记忆，RunHooks 写 trace；路由规则与 LangGraph 版一致；关键词替身模型用于无 key 开发 | `impl_agents_sdk/` |
+| 2026-12-10 | SJ | 用真模型（gpt-4.1-mini）测包 B：D001 和 S1–S6、策略 A/B/C、各两遍，42 次与 LangGraph 版结果全部一致；记录 token、时延和模型调用次数的对比，以及包 D 核验规则带来的已知问题 | `impl_agents_sdk/README.md` |
