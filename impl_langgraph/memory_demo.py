@@ -17,19 +17,21 @@ restores the description, the known clues and the questions already asked,
 so the graph searches with "earphones" + "white", does not ask again, and the
 claim goes through.
 
-Both sessions use one MCP server process, because save_case / load_case keep
-cases in memory for now. When package D stores cases in files, the two
-sessions could also run as two separate processes.
+Both sessions use one MCP server process, so the demo works whether
+save_case / load_case keep cases in memory or in files. Each run uses a new
+student ID: with cases stored in files, a fixed ID would let the next run
+load the case this run left behind.
 """
 
 import argparse
 import asyncio
 import os
+import uuid
 
 from eval.simulated_user import SimulatedUser
 from eval.tracing import Trace
 
-USER_ID = "U_DEMO"
+USER_ID = f"U_DEMO_{uuid.uuid4().hex[:6]}"  # new student per run
 TARGET = "IT001"
 
 SESSION_1 = {

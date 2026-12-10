@@ -192,21 +192,27 @@ async def present(state: State, runtime: Runtime[Deps]) -> dict:
 
 
 async def submit_claim(state: State, runtime: Runtime[Deps]) -> dict:
-    """Submit the confirmed claim; close the saved case if there was one."""
+    """Submit the confirmed claim; update the saved case if there was one.
+
+    The saved case is only marked "claimed" when the claim went through. If
+    submit_claim rejects it, the case stays open with the new clues, so the
+    student can still come back to it.
+    """
     deps = runtime.context
     item_id = state["best_item_id"]
     result = await deps.tools.call(
         "submit_claim", request_id=state["request_id"], user_id=state["user_id"],
         item_id=item_id, verification=dict(state.get("clues", {})), confirmed=True)
     status = result.get("status")
-    if status in ("submitted", "duplicate"):
+    accepted = status in ("submitted", "duplicate")
+    if accepted:
         deps.trace.agent(f"Your claim {result.get('claim_id')} is submitted. Staff will review it "
                          f"and contact you about pickup.")
     else:
         deps.trace.agent("The claim could not be submitted. Please contact the lost-and-found office.")
     if state.get("case_id"):
         await deps.tools.call("save_case", user_id=state["user_id"], case_id=state["case_id"],
-                              case=_case_record(state, status="claimed"))
+                              case=_case_record(state, status="claimed" if accepted else "open"))
     return {"final_item_id": item_id, "claim_status": status}
 
 
