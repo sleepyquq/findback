@@ -63,29 +63,31 @@ Development switches, never for reported results:
 
 ## Self-test (2026-12-10)
 
-Dev case D001 and the six cases in `test_cases.json`, policies A/B/C,
-two repeats each, model `deepseek-flash` (chosen by ZR for testing; the
-team model for the evaluation is not fixed yet).
+Dev case D001 and the six cases in `test_cases.json`, policies A/B/C, one
+run each, model `deepseek-flash` for both implementations, with package D's
+policies and claim tools (default verification mode).
 
-| Policy | Runs | Correct | Failures |
+| Policy | LangGraph | Agents SDK | Failures |
 |---|---|---|---|
-| A | 14 | 10 | S3, S5: two candidates fit and policy A asks nothing, so the case is saved |
-| B | 14 | 12 | S3: the student remembers nothing, so no question can separate the candidates |
-| C | 14 | 12 | S3: as above |
+| A | 5/7 | 4/7 | S3, S5: two candidates fit and policy A asks nothing, so the case is saved; S6 (SDK only): its search used category `headphones` and found nothing |
+| B | 6/7 | 6/7 | S3: the student remembers nothing, so no question can separate the candidates |
+| C | 6/7 | 6/7 | S3: as above |
 
-Both repeats gave the same result for every case; no run crashed;
-about 1.8k tokens per conversation. The memory demo saved the case in
-session 1 and claimed the item in session 2 without repeating a question
-in 4 of 4 runs. Policy C is still the fixed order of policy B
-(`policies/` TODO), so B and C behave the same here.
+No run crashed. The two versions gave the same result in 20 of 21 runs.
+About 1.8k tokens per conversation here, 6.7k in the Agents SDK version.
+The memory demo saved the case in session 1 and claimed the item in
+session 2 without repeating a question in 4 of 4 runs (earlier tuning runs).
 
 ## Known limits
 
 - `verification` in `submit_claim` holds the clues the student gave; the
   agent never sees `hidden_details`, so it cannot ask verification questions.
+  The claim is submitted for staff review; with
+  `FINDBACK_STRICT_VERIFICATION=1` every claim would be rejected.
 - `latency_s` includes starting the MCP server for each case (2–5 s).
-- Each case starts a fresh MCP server, so runs share no state. The memory
-  demo keeps one server for both sessions because cases are stored in memory.
+- Each case starts a fresh MCP server. Cases and claims are stored in files
+  under `mcp_server/state/` (package D), so the memory demo uses a new
+  student ID on every run.
 
 
 ## References

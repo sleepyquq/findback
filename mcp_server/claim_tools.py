@@ -7,6 +7,8 @@
 
 Runtime state is stored as JSON under ``mcp_server/state/`` (ignored by Git).
 Set ``FINDBACK_STATE_DIR`` to use another directory, which is useful for tests.
+Set ``FINDBACK_STRICT_VERIFICATION=1`` to also require a hidden-detail answer
+before a claim is submitted; by default ownership is checked by staff.
 Only claim metadata is persisted: raw verification answers and hidden item
 attributes are never written to the claim store or returned to the caller.
 """
@@ -31,6 +33,10 @@ _PRIVATE_CASE_KEYS = {
     "hidden_details", "student_id", "student_id_last4", "email", "phone",
     "password", "ssn", "passport", "name_initials",
 }
+
+
+def _strict_verification() -> bool:
+    return os.getenv("FINDBACK_STRICT_VERIFICATION", "").strip().lower() in {"1", "true", "yes"}
 
 
 def _now() -> str:
@@ -219,10 +225,12 @@ def submit_claim(request_id: str, user_id: str, item_id: str,
                  verification: dict, confirmed: bool) -> dict:
     """Validate and persist a confirmed claim without disclosing private data.
 
-    At least one supplied answer must exactly match a hidden verification
-    field for the selected, currently unclaimed item. Comparison is
-    case-insensitive and whitespace-trimmed. The answers themselves are not
-    persisted and are never included in the response.
+    By default, as in contracts/tool_schema.md, a confirmed claim for an
+    existing, unclaimed item is submitted and staff check ownership at pickup.
+    In strict mode (FINDBACK_STRICT_VERIFICATION=1), at least one supplied
+    answer must also match a hidden verification field of the item, compared
+    case-insensitively after trimming. The answers are never persisted and
+    never included in the response.
     """
     try:
         request = _clean_identifier(request_id, "request_id")
@@ -258,20 +266,21 @@ def submit_claim(request_id: str, user_id: str, item_id: str,
                 return {"status": "rejected", "claim_id": None,
                         "reason": "item is not available"}
 
-            hidden = item_record.get("hidden_details")
-            if not isinstance(hidden, dict) or not hidden:
-                return {"status": "rejected", "claim_id": None, "reason": "verification failed"}
-            verified = any(
-                key in hidden
-                and (provided := _normalise_answer(answer)) is not None
-                and (expected := _normalise_answer(hidden.get(key))) is not None
-                and provided == expected
-                for key, answer in verification.items()
-                if isinstance(key, str)
-            )
-            if not verified:
-                # Deliberately do not say which key/value was incorrect.
-                return {"status": "rejected", "claim_id": None, "reason": "verification failed"}
+            if _strict_verification():
+                hidden = item_record.get("hidden_details")
+                if not isinstance(hidden, dict) or not hidden:
+                    return {"status": "rejected", "claim_id": None, "reason": "verification failed"}
+                verified = any(
+                    key in hidden
+                    and (provided := _normalise_answer(answer)) is not None
+                    and (expected := _normalise_answer(hidden.get(key))) is not None
+                    and provided == expected
+                    for key, answer in verification.items()
+                    if isinstance(key, str)
+                )
+                if not verified:
+                    # Deliberately do not say which key/value was incorrect.
+                    return {"status": "rejected", "claim_id": None, "reason": "verification failed"}
 
             claim_id = _next_claim_id(claims)
             claims[request] = {

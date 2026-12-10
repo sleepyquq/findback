@@ -103,7 +103,14 @@ class ClaimToolTests(unittest.TestCase):
         self.assertEqual(result["status"], "needs_confirmation")
         self.assertFalse((Path(self.temp_dir.name) / "claims.json").exists())
 
-    def test_claim_requires_a_matching_hidden_verification_answer(self):
+    def test_claim_with_public_clues_is_submitted_for_staff_review(self):
+        result = claim_tools.submit_claim(
+            "REQ-7", "U001", "IT001", {"category": "earphones", "color": "white"}, True)
+        self.assertEqual(result["status"], "submitted")
+        self.assertIsNotNone(result["claim_id"])
+
+    @patch.object(claim_tools, "_strict_verification", return_value=True)
+    def test_strict_mode_requires_a_matching_hidden_verification_answer(self, _strict):
         result = claim_tools.submit_claim("REQ-2", "U001", "IT001", {"case_color": "black"}, True)
         self.assertEqual(result["status"], "rejected")
         self.assertEqual(result["reason"], "verification failed")

@@ -30,3 +30,4 @@ Team: LS, SJ, ZR, AS, ZB
 | 2026-12-10 | ZR | Agents SDK 实现（包 B）：intake / search / claim 三个 agent，共用一个 MCP 服务（按 agent 过滤工具），submit_claim 输入护栏，SQLiteSession 会话内记忆，RunHooks 写 trace；路由规则与 LangGraph 版一致；关键词替身模型用于无 key 开发 | `impl_agents_sdk/` |
 | 2026-12-10 | SJ | Agents SDK 实现（包 B）：intake / search / claim 三个 agent，共用一个 MCP 服务（按 agent 过滤工具），submit_claim 输入护栏，SQLiteSession 会话内记忆，RunHooks 写 trace；路由规则与 LangGraph 版一致；关键词替身模型用于无 key 开发 | `impl_agents_sdk/` |
 | 2026-12-10 | SJ | 用真模型（gpt-4.1-mini）测包 B：D001 和 S1–S6、策略 A/B/C、各两遍，42 次与 LangGraph 版结果全部一致；记录 token、时延和模型调用次数的对比，以及包 D 核验规则带来的已知问题 | `impl_agents_sdk/README.md` |
+| 2026-12-10 | ZR | 认领核验改为默认交工作人员审核（与接口约定一致），包 D 的严格核验保留为开关 `FINDBACK_STRICT_VERIFICATION`；单元测试 14 个 | `mcp_server/claim_tools.py`、`tests/test_package_d.py` |

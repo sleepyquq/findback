@@ -118,11 +118,9 @@ comparison. Latency includes starting the MCP server for each case.
 
 - `verification` in `submit_claim` holds the clues the student gave, as in the
   LangGraph version. The agents never see `hidden_details`, so they cannot ask
-  a verification question. With package D's claim tools (branch
-  `package-d-zhou-bofan`), a claim needs at least one correct hidden-detail
-  answer, so every claim in both versions is rejected. Fixing this needs a way
-  for the agent to learn which verification question to ask, which is a
-  change to `contracts/tool_schema.md`.
+  a verification question. Package D's claim tools submit such a claim for
+  staff review; with `FINDBACK_STRICT_VERIFICATION=1` they need a correct
+  hidden-detail answer, and every claim in both versions would be rejected.
 
 ## References
 

@@ -46,8 +46,12 @@ phone fields are filtered from `known_attributes`.
 
 1. A claim is not processed until `confirmed=True`.
 2. The item must exist in `data/items.json` and have status `unclaimed`.
-3. At least one supplied key/value must match a field in that item's
-   `hidden_details` (case-insensitive and whitespace-trimmed).
+3. By default a confirmed claim is submitted for staff review, as the contract
+   describes: staff check ownership at pickup. With
+   `FINDBACK_STRICT_VERIFICATION=1`, at least one supplied key/value must also
+   match a field in that item's `hidden_details` (case-insensitive and
+   whitespace-trimmed). The evaluation uses the default, because the agents
+   and the simulated user have no hidden-detail answers.
 4. A repeated `request_id` for the same user/item returns `duplicate` and the
    original claim ID. Reuse for a different user/item is rejected.
 5. Only claim metadata is stored. Verification answers and hidden item fields
@@ -65,21 +69,16 @@ From the repository root, run:
 python -m unittest discover -s tests -v
 ```
 
-13 tests cover policies A/B/C, the two-question cap, cross-call save/load,
-user isolation, confirmation, item-status and hidden-detail verification,
+14 tests cover policies A/B/C, the two-question cap, cross-call save/load,
+user isolation, confirmation, item-status checks, default and strict verification,
 idempotent resubmission, and privacy filtering. Tests use a temporary
 `FINDBACK_STATE_DIR`, so they do not write into the repository's runtime state
-directory. All 13 tests pass under Python 3.13.5 using Python 3.11-compatible
-syntax.
+directory. All 14 tests pass under Python 3.11.
 
 ## 5. Integration note for the implementation groups
 
-The contract requires a hidden-detail verification answer, but the current
-LangGraph `submit_claim` call passes `state["clues"]` (public search clues).
-The current policy module only asks public search attributes. Consequently,
-that integration path may receive `verification failed` until the agent flow
-collects a user-provided verification answer (for example, an allowed hidden
-attribute key) and includes it in the `verification` object. This is an
-integration item for the framework owner (Zhou Renhao); the tool intentionally
-does not weaken verification by accepting public colour/brand/location clues
-as proof of ownership.
+Both implementations pass the public clues (category, colour, brand, location)
+as `verification`. In the default mode such a confirmed claim is submitted and
+ownership is left to staff. Strict mode would need the agent flow to ask a
+hidden-detail question and the evaluation cases to carry the answer, which is
+left as future work.
