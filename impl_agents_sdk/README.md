@@ -76,7 +76,7 @@ same final item, claim status, questions and number of turns on D001 and the
 self-test cases S1–S6 (`impl_langgraph/test_cases.json`) under all three
 policies.
 
-## Self-test with a real model (2026-12-10)
+## Self-test with a real model
 
 Dev case D001 and the six cases in `impl_langgraph/test_cases.json`, policies
 A/B/C, two repeats each, model `gpt-4.1-mini` (OpenAI, temperature 0). The
@@ -118,15 +118,13 @@ comparison. Latency includes starting the MCP server for each case.
 
 - `verification` in `submit_claim` holds the clues the student gave, as in the
   LangGraph version. The agents never see `hidden_details`, so they cannot ask
-  a verification question. With package D's claim tools (branch
-  `package-d-zhou-bofan`), a claim needs at least one correct hidden-detail
-  answer, so every claim in both versions is rejected. Fixing this needs a way
-  for the agent to learn which verification question to ask, which is a
-  change to `contracts/tool_schema.md`.
+  a verification question. Package D's claim tools submit such a claim for
+  staff review; with `FINDBACK_STRICT_VERIFICATION=1` they need a correct
+  hidden-detail answer, and every claim in both versions would be rejected.
 
 ## References
 
 Numbers follow the main README.
 
-[1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk (accessed 2026-12-04)
-[2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python (accessed 2026-12-04)
+[1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
+[2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python

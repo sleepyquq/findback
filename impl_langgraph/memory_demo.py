@@ -17,19 +17,21 @@ restores the description, the known clues and the questions already asked,
 so the graph searches with "earphones" + "white", does not ask again, and the
 claim goes through.
 
-Both sessions use one MCP server process, because save_case / load_case keep
-cases in memory for now. When package D stores cases in files, the two
-sessions could also run as two separate processes.
+Both sessions use one MCP server process, so the demo works whether
+save_case / load_case keep cases in memory or in files. Each run uses a new
+student ID: with cases stored in files, a fixed ID would let the next run
+load the case this run left behind.
 """
 
 import argparse
 import asyncio
 import os
+import uuid
 
 from eval.simulated_user import SimulatedUser
 from eval.tracing import Trace
 
-USER_ID = "U_DEMO"
+USER_ID = f"U_DEMO_{uuid.uuid4().hex[:6]}"  # new student per run
 TARGET = "IT001"
 
 SESSION_1 = {
@@ -88,5 +90,5 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 # References
 # Numbers [1]-[4] follow README.md; [5]+ are added by package C.
-# [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk (accessed 2026-12-04)
-# [3] LangGraph. https://github.com/langchain-ai/langgraph (accessed 2026-12-04)
+# [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
+# [3] LangGraph. https://github.com/langchain-ai/langgraph

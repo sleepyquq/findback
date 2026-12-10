@@ -66,7 +66,7 @@ python -m eval.run_eval --framework fake --repeats 1
 Numbered, cited by number in the text, URLs with access date.
 Add anything else you use, including code or ideas from the Internet.
 
-[1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk (accessed 2026-12-04)
-[2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python (accessed 2026-12-04)
-[3] LangGraph. https://github.com/langchain-ai/langgraph (accessed 2026-12-04)
-[4] LangChain MCP adapters. https://github.com/langchain-ai/langchain-mcp-adapters (accessed 2026-12-04)
+[1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
+[2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python
+[3] LangGraph. https://github.com/langchain-ai/langgraph
+[4] LangChain MCP adapters. https://github.com/langchain-ai/langchain-mcp-adapters

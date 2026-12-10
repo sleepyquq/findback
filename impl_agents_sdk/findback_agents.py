@@ -298,5 +298,5 @@ def build_agents(model, server: MCPServerStdio, categories: list[str]) -> dict[s
 # ---------------------------------------------------------------------------
 # References
 # Numbers [1]-[4] follow README.md.
-# [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk (accessed 2026-12-04)
-# [2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python (accessed 2026-12-04)
+# [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
+# [2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python

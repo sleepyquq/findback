@@ -323,4 +323,4 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 # References
 # Numbers [1]-[4] follow README.md.
-# [2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python (accessed 2026-12-04)
+# [2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python

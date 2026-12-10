@@ -5,7 +5,7 @@
 """Find the failed runs and say why they failed, from the traces.
 
     python -m impl_langgraph.failure_analysis                       # all files in eval/results/
-    python -m impl_langgraph.failure_analysis eval/results/2026-12-10_langgraph_C.jsonl
+    python -m impl_langgraph.failure_analysis eval/results/<run_id>.jsonl
     python -m impl_langgraph.failure_analysis --out docs/failure_analysis.md
 
 Works on the run records of both implementations (contracts/run_output.md);
@@ -217,4 +217,4 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 # References
 # Numbers [1]-[4] follow README.md; [5]+ are added by package C.
-# Failure list based on the FindBack proposal, slide 16 (team document, 2026-10-23).
+# Failure list based on the FindBack proposal, slide 16 (team document).

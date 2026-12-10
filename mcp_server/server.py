@@ -21,7 +21,7 @@ mcp = FastMCP("findback")
 def search_items(query: str, category: str | None = None, color: str | None = None,
                  location: str | None = None, date_lost: str | None = None,
                  top_k: int = 5) -> dict:
-    """Search found items on campus by description. Returns public fields only."""
+    """Search unclaimed found items. Returns at most top_k public records, highest score first. Never returns hidden details."""
     return search_tools.search_items(query, category, color, location, date_lost, top_k)
 
 
