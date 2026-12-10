@@ -6,7 +6,7 @@ Draft by ZR for the contribution slide (Presentation part 3, presented by ZB).
 Source: the team work plan (FindBack_Final 分工与计划),
 `docs/contributions.md` and the commit log. Before submission:
 
-- [ ] fill in student IDs (collected by LS)
+- [x] fill in student IDs (collected by LS)
 - [ ] replace initials with full English names (rule: full names in submitted files)
 - [ ] check every "Done" line against `docs/contributions.md` and the commits;
       lines marked *planned* are from the work plan and not yet confirmed
@@ -16,9 +16,9 @@ Source: the team work plan (FindBack_Final 分工与计划),
 | Member | Student ID | Group | Work package | Main contributions |
 |---|---|---|---|---|
 | Liang Shuang | 1230027767 | Group 1 | A. Data and search tools | 30 item records, rules, ranked `search_items` / `get_rules`, 10 dev cases; slide assembly, earbuds demo |
-| Sheng Jing | | Group 1 | B. Agents SDK implementation | Three-agent OpenAI Agents SDK version over MCP; README, demo notebook; architecture diagrams, framework comparison |
-| Zhou Renhao | | Group 2 | C. LangGraph implementation | LangGraph state graph over MCP (routing, two-round limit), cross-session memory demo; failure analysis; repository setup, contribution page |
-| An Sichen | | Group 2 | E. Evaluation | 40 eval cases and answer bank, eval script, scoring, tracing, charts; results slides |
+| Sheng Jing | 1230003777 | Group 1 | B. Agents SDK implementation | Three-agent OpenAI Agents SDK version over MCP; README, demo notebook; architecture diagrams, framework comparison |
+| Zhou Renhao | 1230013909 | Group 2 | C. LangGraph implementation | LangGraph state graph over MCP (routing, two-round limit), cross-session memory demo; failure analysis; repository setup, contribution page |
+| An Sichen | 1230018091 | Group 2 | E. Evaluation | 40 eval cases and answer bank, eval script, scoring, tracing, charts; results slides |
 | Zhou Bofan | 1230003950 | Group 2 | D. Policies and claim tools | Clarification policies A/B/C, `save_case` / `load_case` / `submit_claim`; poster, final check and submission |
 
 Every member presents 4 minutes. Peer review: A reviews D, B and C review each
@@ -30,7 +30,7 @@ other, E reviews A, D reviews E.
 - Done: `data/items.json` (30 records), `data/rules.md`, ranked `search_items`, `get_rules`
 - Done: package A section of the tool schema; 10 dev cases; review of ZB's claim tools and of the eval file that is in the repo
 - Done: slide deck, earbuds demo (`python -m mcp_server.search_tools` and `docs/earbuds_demo.gif`)
-- Student IDs still missing for Sheng Jing, Zhou Renhao and An Sichen
+- Student IDs: Liang Shuang 1230027767, Sheng Jing 1230003777, Zhou Renhao 1230013909, An Sichen 1230018091, Zhou Bofan 1230003950
 - Presents: Presentation part 1 (title, members, problem, system design, earbuds example)
 
 ### Sheng Jing (SJ), package B

@@ -6,8 +6,8 @@ Slides: `docs/FindBack_Final_Presentation.pptx`, slides 1–6.
 Live backup: from the repository root, `python -m mcp_server.search_tools`.
 If the terminal fails, stay on slide 5. The same frames are in `docs/earbuds_demo.gif`.
 
-Three student IDs are still blank on slide 2: Sheng Jing, Zhou Renhao, An Sichen.
-Zhou Bofan's ID is the one on his repository commits. Yours is 1230027767.
+Student IDs on slide 2: Liang Shuang 1230027767, Sheng Jing 1230003777,
+Zhou Renhao 1230013909, An Sichen 1230018091, Zhou Bofan 1230003950.
 
 ## 时间
 
@@ -40,8 +40,7 @@ I am Liang Shuang. With me are Sheng Jing, Zhou Renhao, An Sichen and Zhou Bofan
 I kept the shared records and the two search tools. Sheng Jing built the
 Agents SDK version. Zhou Renhao built the LangGraph version. An Sichen owns
 the evaluation. Zhou Bofan owns the question policies, the claim tools and the
-poster. Three student IDs are still blank. We will fill them before the file
-is handed in.
+poster. The five student IDs are on this slide.
 
 **Slide 3**
 
