@@ -27,3 +27,4 @@ Team: LS, SJ, ZR, AS, ZB
 | 2026-12-10 | ZB | 三个 MCP 工具完整实现：save_case / load_case 改为 JSON 文件持久化（原子写入、按 user_id 隔离）；submit_claim 实现确认、物品校验、隐藏特征核验、request_id 幂等去重、隐私过滤，不泄露核验答案 | `mcp_server/claim_tools.py` |
 | 2026-12-10 | ZB | 新增 13 项 Package D 自动化测试（策略/两轮上限/持久化/用户隔离/确认/去重/核验/隐私），全部通过；完成跨进程重启的跨会话记忆验证 | `tests/test_package_d.py` |
 | 2026-12-10 | ZB | Package D 实现说明与答辩讲稿（2 分钟结论 + 2 分钟海报） | `docs/package_d_implementation.md`、`docs/zhou_bofan_presentation.md` |
+| 2026-12-10 | ZR | Agents SDK 实现（包 B）：intake / search / claim 三个 agent，共用一个 MCP 服务（按 agent 过滤工具），submit_claim 输入护栏，SQLiteSession 会话内记忆，RunHooks 写 trace；路由规则与 LangGraph 版一致；关键词替身模型用于无 key 开发 | `impl_agents_sdk/` |
