@@ -313,4 +313,4 @@ def submit_claim(request_id: str, user_id: str, item_id: str,
 # References
 # Numbers follow README.md.
 # [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
-# Python standard library documentation. https://docs.python.org/3/library/
+# [13] Python standard library documentation. https://docs.python.org/3/library/

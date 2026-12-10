@@ -2,8 +2,8 @@
 
 Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
 
-Liang Shuang = Liang Shuang, Sheng Jing = Sheng Jing, Zhou Renhao = Zhou Renhao, An Sichen = An Sichen,
-Zhou Bofan = Zhou Bofan.
+LS = Liang Shuang, SJ = Sheng Jing, ZR = Zhou Renhao, AS = An Sichen,
+ZB = Zhou Bofan.
 
 One line per piece of work. The contribution page (`docs/contribution_page.md`)
 and the workload slide are summarised from this log and the commit history.

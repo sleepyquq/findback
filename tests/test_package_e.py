@@ -201,4 +201,4 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 # References
 # Numbers follow README.md.
-# Python unittest documentation. https://docs.python.org/3/library/unittest.html
+# [13] Python standard library documentation, unittest. https://docs.python.org/3/library/unittest.html

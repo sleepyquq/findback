@@ -40,4 +40,4 @@ class Trace:
 # ---------------------------------------------------------------------------
 # References
 # Numbers follow README.md.
-# Python standard library documentation. https://docs.python.org/3/library/
+# [13] Python standard library documentation. https://docs.python.org/3/library/

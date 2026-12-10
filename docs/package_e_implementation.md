@@ -158,7 +158,7 @@ Charts: `eval/results/chart_accuracy.png`, `chart_efficiency.png`,
 
 ## 9. References
 
-[1] OpenAI Agents SDK. https://openai.github.io/openai-agents-python/
-[2] LangGraph. https://github.com/langchain-ai/langgraph
-[3] pandas. https://pandas.pydata.org/
-[4] matplotlib. https://matplotlib.org/
+[2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python
+[3] LangGraph. https://github.com/langchain-ai/langgraph
+[7] matplotlib. https://matplotlib.org
+[11] pandas. https://pandas.pydata.org

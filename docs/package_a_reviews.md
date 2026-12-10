@@ -87,5 +87,5 @@ longer not-found. I left both the cases and the catalogue as they are.
 
 ## References
 
-[1] `contracts/tool_schema.md`
-[2] `contracts/case_format.md`
+- `contracts/tool_schema.md`
+- `contracts/case_format.md`

@@ -91,9 +91,9 @@ session 2 without repeating a question in 4 of 4 runs (earlier tuning runs).
 
 ## References
 
-Numbers [1]–[4] follow the main README.
+Numbers follow the main README.
 
 [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
 [3] LangGraph. https://github.com/langchain-ai/langgraph
 [4] LangChain MCP adapters. https://github.com/langchain-ai/langchain-mcp-adapters
-[5] LangChain (langchain-openai). https://github.com/langchain-ai/langchain
+[9] LangChain (langchain-openai). https://github.com/langchain-ai/langchain

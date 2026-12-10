@@ -70,5 +70,5 @@ finish from brand, because those candidates differ on both.
 
 ## References
 
-[1] FindBack project proposal, BSAI408-02. Synthetic scope: text records for a
+[5] FindBack project proposal, BSAI408-02. Synthetic scope: text records for a
 campus lost-and-found, with public search fields and a staff claim review.

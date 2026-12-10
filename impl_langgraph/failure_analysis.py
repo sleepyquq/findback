@@ -228,5 +228,5 @@ if __name__ == "__main__":
 
 # ---------------------------------------------------------------------------
 # References
-# Numbers [1]-[4] follow README.md; [5]+ are added by package C.
-# Failure list based on the FindBack proposal, slide 16 (team document).
+# Numbers follow README.md.
+# [5] FindBack project proposal, BSAI408-02 (failure list, slide 16).

@@ -2,8 +2,8 @@
 
 Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
 
-Liang Shuang = Liang Shuang, Sheng Jing = Sheng Jing, Zhou Renhao = Zhou Renhao, An Sichen = An Sichen,
-Zhou Bofan = Zhou Bofan.
+LS = Liang Shuang, SJ = Sheng Jing, ZR = Zhou Renhao, AS = An Sichen,
+ZB = Zhou Bofan.
 
 FindBack helps a student find a lost item on campus. The agent searches the
 found-items database, asks up to two rounds of clarifying questions, and then
@@ -32,7 +32,7 @@ correct under every policy. The two frameworks reach the same item and claim
 decision in 119 of 120 paired runs. No claim was submitted for a wrong item.
 
 The slides (`FindBack_Final_Presentation.pptx`) and the poster (`FindBack_Poster.pdf`)
-are submitted alongside this code; the repository keeps their source files in `docs/`.
+are submitted alongside this code.
 
 ## Repository layout
 
@@ -105,3 +105,8 @@ Numbered and cited by number in the text and in each source file.
 [6] DeepSeek API documentation. https://api-docs.deepseek.com
 [7] matplotlib. https://matplotlib.org
 [8] C. E. Shannon. A Mathematical Theory of Communication. Bell System Technical Journal, 1948 (entropy, policy C).
+[9] LangChain (langchain-openai). https://github.com/langchain-ai/langchain
+[10] Pydantic. https://github.com/pydantic/pydantic
+[11] pandas. https://pandas.pydata.org
+[12] Jupyter. https://jupyter.org
+[13] Python standard library documentation. https://docs.python.org/3/library/
