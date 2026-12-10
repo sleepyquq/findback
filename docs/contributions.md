@@ -40,3 +40,4 @@ Team: LS, SJ, ZR, AS, ZB
 | ZB | 评分脚本与图表：物品识别准确率、认领决策准确率、平均追问/工具调用/轮次、错误率；按策略和类别分组，输出三张结果图 | `eval/score.py`、`eval/score_charts.py` |
 | ZB | 确定性参考后端：无需 API key 复用共享工具与策略跑通全矩阵，接入 run_eval；产出 120 条运行记录、summary.json 与结果图 | `eval/reference_runner.py`、`eval/run_eval.py`、`eval/report/` |
 | ZB | 评测实现说明、4 分钟答辩讲稿（含观众提问）、PPT 与海报的 Methods/Results 文本 | `docs/package_e_implementation.md`、`docs/presentation_part2_evaluation.md`、`docs/contribution_entry_zhou_bofan_package_e.md` |
+| ZR | 评分按框架分组，加 token 和时延两项指标、框架对比图（chart_frameworks.png）；PR #8 的贡献记录改记到 ZB 名下 | `eval/score.py`、`eval/score_charts.py`、`tests/test_package_e.py` |

@@ -17,8 +17,11 @@ record with the case's expected result from eval/cases.json, and computes:
   - avg_tool_calls     : mean number of tool calls
   - avg_turns          : mean student turns
   - error_rate         : fraction of records with a non-null error
+  - avg_tokens         : mean total tokens per conversation
+  - avg_latency_s      : mean latency per conversation (seconds)
 
-Results are grouped by policy (and framework when present) and by category.
+Results are grouped by policy and by category, over all frameworks, and again
+per framework under "frameworks" for the framework comparison.
 Writes a JSON summary that feeds score_charts.py and the Results slides.
 """
 
@@ -56,7 +59,7 @@ def _metrics(rows: list[dict], cases: dict[str, dict]) -> dict:
     item_ok = 0
     claim_ok = 0
     errors = 0
-    q = tc = turns = 0
+    q = tc = turns = tokens = latency = 0
     for r in rows:
         case = cases.get(r.get("case_id"), {})
         expected = case.get("expected", {})
@@ -70,6 +73,8 @@ def _metrics(rows: list[dict], cases: dict[str, dict]) -> dict:
         q += len(r.get("questions_asked", []))
         tc += r.get("num_tool_calls", 0) or 0
         turns += r.get("num_turns", 0) or 0
+        tokens += r.get("total_tokens", 0) or 0
+        latency += r.get("latency_s", 0) or 0
     return {
         "n": n,
         "item_accuracy": round(item_ok / n, 4),
@@ -78,10 +83,23 @@ def _metrics(rows: list[dict], cases: dict[str, dict]) -> dict:
         "avg_tool_calls": round(tc / n, 3),
         "avg_turns": round(turns / n, 3),
         "error_rate": round(errors / n, 4),
+        "avg_tokens": round(tokens / n, 1),
+        "avg_latency_s": round(latency / n, 3),
     }
 
 
 def score(records: list[dict], cases: dict[str, dict]) -> dict:
+    summary = _score_group(records, cases)
+    by_framework: dict[str, list[dict]] = defaultdict(list)
+    for r in records:
+        by_framework[r.get("framework", "?")].append(r)
+    summary["frameworks"] = {
+        fw: _score_group(rows, cases) for fw, rows in sorted(by_framework.items())
+    }
+    return summary
+
+
+def _score_group(records: list[dict], cases: dict[str, dict]) -> dict:
     by_policy: dict[str, list[dict]] = defaultdict(list)
     by_policy_category: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for r in records:
@@ -104,6 +122,14 @@ def score(records: list[dict], cases: dict[str, dict]) -> dict:
 
 def _print_table(summary: dict) -> None:
     print(f"Scored {summary['total_records']} run records\n")
+    hdr = f"{'framework':<12}{'policy':<8}{'n':>4}{'item_acc':>10}{'claim_acc':>11}{'avg_Q':>8}{'tokens':>9}{'latency':>9}{'err':>7}"
+    print(hdr)
+    print("-" * len(hdr))
+    for fw, group in summary.get("frameworks", {}).items():
+        for p, m in group["policies"].items():
+            print(f"{fw:<12}{p:<8}{m['n']:>4}{m['item_accuracy']:>10.0%}{m['claim_accuracy']:>11.0%}"
+                  f"{m['avg_questions']:>8.2f}{m['avg_tokens']:>9.0f}{m['avg_latency_s']:>8.1f}s{m['error_rate']:>7.0%}")
+    print("\nAll frameworks together:")
     hdr = f"{'policy':<8}{'n':>4}{'item_acc':>10}{'claim_acc':>11}{'avg_Q':>8}{'avg_tools':>10}{'err':>7}"
     print(hdr)
     print("-" * len(hdr))
@@ -128,13 +154,20 @@ def main() -> None:
     if not records:
         raise SystemExit(f"no .jsonl run records found in {args.results}")
     summary = score(records, cases)
-    summary["source_results_dir"] = str(Path(args.results).relative_to(ROOT))
+    summary["source_results_dir"] = _display(Path(args.results))
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     _print_table(summary)
-    print(f"\nwrote {out_path.relative_to(ROOT)}")
+    print(f"\nwrote {_display(out_path)}")
+
+
+def _display(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 if __name__ == "__main__":

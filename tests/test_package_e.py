@@ -169,6 +169,22 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(m["claim_accuracy"], 0.0)
         self.assertEqual(m["error_rate"], 1.0)
 
+    def test_score_splits_by_framework(self):
+        cases = {"E001": {"category": "clear",
+                          "expected": {"item_id": "IT001", "should_submit_claim": True}}}
+        base = {"case_id": "E001", "policy": "C", "final_item_id": "IT001",
+                "questions_asked": [], "num_tool_calls": 2, "num_turns": 1, "error": None}
+        records = [dict(base, framework="langgraph", claim_status="submitted",
+                        total_tokens=1000, latency_s=2.0),
+                   dict(base, framework="agents_sdk", claim_status=None,
+                        total_tokens=3000, latency_s=4.0)]
+        result = score(records, cases)
+        self.assertEqual(result["policies"]["C"]["claim_accuracy"], 0.5)
+        lg = result["frameworks"]["langgraph"]["policies"]["C"]
+        sdk = result["frameworks"]["agents_sdk"]["policies"]["C"]
+        self.assertEqual((lg["claim_accuracy"], lg["avg_tokens"]), (1.0, 1000))
+        self.assertEqual((sdk["claim_accuracy"], sdk["avg_latency_s"]), (0.0, 4.0))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

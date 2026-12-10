@@ -114,6 +114,40 @@ def chart_by_category(summary: dict, out_dir: Path) -> Path:
     return path
 
 
+FRAMEWORK_COLORS = {"langgraph": "#4C72B0", "agents_sdk": "#DD8452"}
+
+
+def chart_frameworks(summary: dict, out_dir: Path) -> Path | None:
+    """Claim accuracy and tokens per policy, one bar per framework."""
+    groups = summary.get("frameworks", {})
+    if not groups:
+        return None
+    frameworks = sorted(groups)
+    policies = sorted({p for fw in frameworks for p in groups[fw]["policies"]})
+    w = 0.8 / max(len(frameworks), 1)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+    for idx, fw in enumerate(frameworks):
+        xs = [i - 0.4 + idx * w + w / 2 for i in range(len(policies))]
+        rows = [groups[fw]["policies"].get(p, {}) for p in policies]
+        color = FRAMEWORK_COLORS.get(fw)
+        ax1.bar(xs, [m.get("claim_accuracy", 0) * 100 for m in rows], w, label=fw, color=color)
+        ax2.bar(xs, [m.get("avg_tokens", 0) for m in rows], w, label=fw, color=color)
+    for ax, label, title in ((ax1, "Claim-decision accuracy (%)", "Accuracy by framework"),
+                             (ax2, "Tokens per conversation", "Cost by framework")):
+        ax.set_xticks(range(len(policies)))
+        ax.set_xticklabels([f"Policy {p}" for p in policies])
+        ax.set_ylabel(label)
+        ax.set_title(title)
+        ax.grid(axis="y", linestyle="--", alpha=0.4)
+    ax1.set_ylim(0, 105)
+    ax1.legend(loc="lower right")
+    fig.tight_layout()
+    path = out_dir / "chart_frameworks.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--summary", default=str(RESULTS_DIR / "summary.json"))
@@ -123,9 +157,10 @@ def main() -> None:
     summary = load_summary(Path(args.summary))
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    for fn in (chart_accuracy, chart_efficiency, chart_by_category):
+    for fn in (chart_accuracy, chart_efficiency, chart_by_category, chart_frameworks):
         path = fn(summary, out_dir)
-        print(f"wrote {path.relative_to(ROOT)}")
+        if path is not None:
+            print(f"wrote {path}")
 
 
 if __name__ == "__main__":
