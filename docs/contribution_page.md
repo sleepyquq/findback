@@ -1,6 +1,6 @@
 # Workload Distribution and Contribution (draft)
 
-Team: LS, SJ, ZR, AS, ZB
+Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
 
 Draft by ZR for the contribution slide (Presentation part 3, presented by ZB).
 Source: the team work plan (FindBack_Final 分工与计划),
@@ -15,11 +15,11 @@ Source: the team work plan (FindBack_Final 分工与计划),
 
 | Member | Student ID | Group | Work package | Main contributions |
 |---|---|---|---|---|
-| Liang Shuang | | Group 1 | A. Data and search tools | Item records, rules, `search_items` / `get_rules`, 10 dev cases; slide assembly, demo recording |
+| Liang Shuang | 1230027767 | Group 1 | A. Data and search tools | 30 item records, rules, ranked `search_items` / `get_rules`, 10 dev cases; slide assembly, earbuds demo |
 | Sheng Jing | | Group 1 | B. Agents SDK implementation | Three-agent OpenAI Agents SDK version over MCP; README, demo notebook; architecture diagrams, framework comparison |
 | Zhou Renhao | | Group 2 | C. LangGraph implementation | LangGraph state graph over MCP (routing, two-round limit), cross-session memory demo; failure analysis; repository setup, contribution page |
 | An Sichen | | Group 2 | E. Evaluation | 40 eval cases and answer bank, eval script, scoring, tracing, charts; results slides |
-| Zhou Bofan | | Group 2 | D. Policies and claim tools | Clarification policies A/B/C, `save_case` / `load_case` / `submit_claim`; poster, final check and submission |
+| Zhou Bofan | 1230003950 | Group 2 | D. Policies and claim tools | Clarification policies A/B/C, `save_case` / `load_case` / `submit_claim`; poster, final check and submission |
 
 Every member presents 4 minutes. Peer review: A reviews D, B and C review each
 other, E reviews A, D reviews E.
@@ -27,9 +27,10 @@ other, E reviews A, D reviews E.
 ## Detail (for the speaker notes)
 
 ### Liang Shuang (LS), package A
-- *planned* `data/items.json`, `data/rules.md`, `search_items`, `get_rules`
-- *planned* tool schema with ZB; 10 dev cases; reviews ZB's claim tools
-- *planned* slides: assembly and layout, demo screen recording, student IDs
+- Done: `data/items.json` (30 records), `data/rules.md`, ranked `search_items`, `get_rules`
+- Done: package A section of the tool schema; 10 dev cases; review of ZB's claim tools and of the eval file that is in the repo
+- Done: slide deck, earbuds demo (`python -m mcp_server.search_tools` and `docs/earbuds_demo.gif`)
+- Student IDs still missing for Sheng Jing, Zhou Renhao and An Sichen
 - Presents: Presentation part 1 (title, members, problem, system design, earbuds example)
 
 ### Sheng Jing (SJ), package B

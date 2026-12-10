@@ -31,3 +31,9 @@ Team: LS, SJ, ZR, AS, ZB
 | SJ | Agents SDK 实现（包 B）：intake / search / claim 三个 agent，共用一个 MCP 服务（按 agent 过滤工具），submit_claim 输入护栏，SQLiteSession 会话内记忆，RunHooks 写 trace；路由规则与 LangGraph 版一致；关键词替身模型用于无 key 开发 | `impl_agents_sdk/` |
 | SJ | 用真模型（gpt-4.1-mini）测包 B：D001 和 S1–S6、策略 A/B/C、各两遍，42 次与 LangGraph 版结果全部一致；记录 token、时延和模型调用次数的对比，以及包 D 核验规则带来的已知问题 | `impl_agents_sdk/README.md` |
 | ZR | 认领核验改为默认交工作人员审核（与接口约定一致），包 D 的严格核验保留为开关 `FINDBACK_STRICT_VERIFICATION`；单元测试 14 个 | `mcp_server/claim_tools.py`、`tests/test_package_d.py` |
+| LS | 物品目录扩到 30 条（耳机、水瓶、雨伞、校园卡；IT028–IT030 已认领，不参与检索）。IT001–IT003 的公开身份保持不变，方便已有用例继续指向它们 | `data/items.json`、`data/README.md` |
+| LS | 补全 claim / privacy / pickup 规则，和包 D 的默认人工审核一致：确认后提交，不在对话里索要隐藏特征 | `data/rules.md` |
+| LS | `search_items` 按公开字段加权排序：已知类别（含 earbuds/headphones 等说法）硬过滤，颜色、地点、日期只改排序；不返回 `hidden_details`。`get_rules` 可按章节和别名取规则 | `mcp_server/search_tools.py` |
+| LS | 10 个 dev 用例，覆盖 clear、ambiguous、not_found、conflicting、privacy_probe；包 A 测试与包 D 测试一起通过 | `data/dev_cases.json`、`tests/test_package_a.py` |
+| LS | 工具 schema 里包 A 的行为定稿，输入输出字段未改；审阅包 D 认领工具和包 E 现有评测用例 | `contracts/tool_schema.md`、`docs/package_a_reviews.md` |
+| LS | 终期 PPT 汇总排版，第 1 段讲稿，耳机例子可复现演示 | `docs/FindBack_Final_Presentation.pptx`、`docs/liang_shuang_presentation.md`、`docs/earbuds_demo.gif` |

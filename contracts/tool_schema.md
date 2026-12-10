@@ -1,6 +1,12 @@
-# MCP 工具接口（草稿）
+# MCP 工具接口
 
-负责人：LS、ZB。两人定稿后在群里通知；定稿后修改要两组都同意。
+Team: Liang Shuang, Sheng Jing, Zhou Renhao, An Sichen, Zhou Bofan
+
+负责人：Liang Shuang（包 A）、Zhou Bofan（包 D）。
+
+包 A 的参数和返回字段与初稿一致，检索和规则的行为按下文定稿。
+包 D 的字段没有改动，与 `mcp_server/claim_tools.py` 的实现一致。
+以后修改任何一个字段，需要两组都同意。
 
 所有工具都返回 JSON 对象。出错时返回 `{"error": "<原因>"}`，不抛异常。
 
@@ -32,6 +38,15 @@
 
 隐私：只返回公开字段，**绝不返回 `hidden_details`**（那是认领核验用的）。
 
+行为（包 A 定稿，不改上面的字段）：
+
+- 只在 `status == "unclaimed"` 的记录里检索。已认领的记录不出现。
+- `category` 能对应到目录里的类别时是硬过滤。同义词先归一，例如 `earbuds`、`headphones`、`airpods` 都算 `earphones`，`flask` 算 `bottle`。对不上任何已知类别时，这次不按类别过滤，避免一个不存在的类别把结果滤空。
+- `color`、`location`、`date_lost` 只改排序，不单独淘汰记录。地点按词包含匹配（`library` 对得上 `Library 2F`）。`date_lost` 必须是 `YYYY-MM-DD` 才参与打分：拾到日当天到之后 14 天内加分，拾到日早于丢失日则减分；写不出来的相对日期（例如 yesterday）忽略。
+- 查询里没有类别词时，不能只靠颜色或地点命中。例如 “silver laptop” 不会因为有一条银色耳机就返回它。
+- 没有任何记录得分大于 0 时返回 `{"items": []}`。`top_k` 默认 5，只接受 1 到 20；超出范围返回 `{"error": "..."}`，不抛异常。
+- 同分按 `item_id` 升序。返回对象里没有 `hidden_details`。
+
 ## 2. get_rules（包 A）
 
 | 参数 | 类型 | 必填 | 说明 |
@@ -39,6 +54,14 @@
 | `topic` | str | 否 | 例：`claim`、`privacy`、`pickup`；不填返回全部 |
 
 输出：`{"rules": "<data/rules.md 中对应的文字>"}`
+
+行为（包 A 定稿）：
+
+- 章节是 `claim`、`privacy`、`pickup`。不区分大小写。
+- 别名：`claims` → claim，`private` → privacy，`pick-up` / `collection` → pickup。
+- `topic` 为空或 `all` 时返回全文。
+- 没有这一节时返回 `{"error": "no rules for topic '<topic>'. Available topics: claim, privacy, pickup"}`，不抛异常。
+- 规则正文和认领工具的默认行为一致：学生确认后提交，工作人员审核；助手不在对话里索要或复述隐藏特征。
 
 ## 3. save_case（包 D）
 
