@@ -80,9 +80,11 @@ In our design, no. It saves the case and waits for another clue.
 
 ## If someone asks
 
-The 40-case numbers are not in the repository. `eval/cases.json` still has one
-placeholder, E001, and it copies D001. Slide 8 is only the search check on the
-ten development cases. An Sichen fills the benchmark.
+The 40-case file is on the branch `package-e-zhou-bofan`, not on `main`.
+Slide 8 is only the search check on the ten development cases. Those 40 cases
+were written when the catalogue had three items. A red bottle and a blue
+umbrella are in the catalogue now, so that chart needs a refresh before it is
+read out. An Sichen or Zhou Bofan owns that refresh.
 
 A silver laptop does not come back as a silver earphone. Colour alone is not
 enough when the query names a different object.

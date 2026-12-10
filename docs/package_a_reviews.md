@@ -46,21 +46,38 @@ policies can finish.
 
 ## Package E
 
-`eval/cases.json` has one record, E001. It is D001 with another case id and
-user id: the same opening, the same target IT001, and the same answer bank.
-IT001 exists, is unclaimed, and the public clues match. `case_color: white`
-matches that record's hidden detail. The shape matches `contracts/case_format.md`.
+On `main`, `eval/cases.json` is still the single placeholder E001, a copy of
+D001. The 40-case file, the reference runner and the charts are on
+`package-e-zhou-bofan` (pull request 10), not merged yet. I ran that runner
+against this catalogue. I did not edit the evaluation files.
 
-It is not a held-out evaluation set. The file needs 40 cases, ten each of
-clear, ambiguous, no match, and conflicting clues, with openings that are not
-copies of D001–D010. I did not add them. That file belongs to package E, and
-the result slides should be filled from those runs rather than from the
-ten development cases.
+The 40 cases use the agreed shape. Targets are only IT001 (8), IT002 (8) and
+IT003 (4); the other 20 expect no item. IT001–IT003 are still unclaimed and
+the public clues on the clear cases match them. `case_color: white` matches
+IT001's hidden detail.
 
-When those cases are written, the target has to be an unclaimed id. For an
-ambiguous case that both policies should solve, the candidates need to differ
-on a field policy C can ask (colour, brand, category) and on a field policy B
-will reach in two questions (colour, then place).
+What changes once the catalogue has 30 records:
+
+- Policy C still submits the right item on the clear and ambiguous cases,
+  because it asks for the brand and that leaves one Apple, Sony or card record.
+- Policy A and policy B often refuse to submit the clear Apple cases. Their
+  runner submits only when exactly one candidate is left. There are now three
+  white earbuds, and policy B asks for the place but the next search drops
+  that filter. On the 3-item catalogue the white earbud was unique, so this
+  did not show.
+- Ten not-found and privacy openings are searched as a colour or a category
+  word. A red bottle, a blue umbrella, a yellow umbrella, a silver earphone
+  and a purple umbrella now exist, so the runner reports one of those ids
+  instead of no item. It still does not submit a claim, because the simulated
+  user does not confirm. The openings that name a brown wallet or an orange
+  pen still return nothing, because those objects are not stocked.
+- A query that is only the word "item" used to be able to crash a caller if
+  search treated it as empty. It now returns no records.
+
+The not-found cases should keep naming objects this catalogue does not have,
+and the runner should put that object word in the query. Bottles and umbrellas
+are in the proposal's scope, so "red water bottle" and "blue umbrella" are no
+longer not-found. I left both the cases and the catalogue as they are.
 
 ## References
 

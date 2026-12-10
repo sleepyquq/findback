@@ -282,8 +282,12 @@ def search_items(query: str, category: str | None = None, color: str | None = No
 
     known = {str(item.get("category", "")).casefold() for item in catalogue}
     category_filter = _canonical_category(category, known)
-    if not query_tokens and category_filter is None and not any((color, location, date_lost)):
+    # A blank query with no structured clue is an error. A query that is only
+    # conversation words ("item", "lost") simply matches nothing.
+    if not query.strip() and category_filter is None and not any((color, location, date_lost)):
         return {"error": "query is empty"}
+    if not query_tokens and category_filter is None and not any((color, location, date_lost)):
+        return {"items": []}
 
     hints = _category_hints(query_tokens)
     lost = _parse_date(date_lost)
