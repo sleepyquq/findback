@@ -22,3 +22,4 @@ Team: LS, SJ, ZR, AS, ZB
 | 2026-12-10 | ZR | 失败分析脚本（按 trace 自动归类失败原因）、单用例演示命令、各文件 References、贡献页草稿 | `impl_langgraph/failure_analysis.py`、`impl_langgraph/runner.py`、`docs/contribution_page.md` |
 | 2026-12-10 | ZR | 用真模型（DeepSeek）在 dev 和自测用例上调试：模型只列出与线索不冲突的候选，把握程度由代码计数；用户拒绝后重新判断剩余候选；笼统地点不当线索 | `impl_langgraph/brain.py`、`graph.py`、`memory_demo.py` |
 | 2026-12-10 | ZR | impl_langgraph 的 README、自测用例（S1–S6）、代码演示讲稿 | `impl_langgraph/README.md`、`test_cases.json`、`DEMO_NOTES_zh.md` |
+| 2026-12-10 | ZR | Agents SDK 实现（包 B）：intake / search / claim 三个 agent，共用一个 MCP 服务（按 agent 过滤工具），submit_claim 输入护栏，SQLiteSession 会话内记忆，RunHooks 写 trace；路由规则与 LangGraph 版一致；关键词替身模型用于无 key 开发 | `impl_agents_sdk/` |
