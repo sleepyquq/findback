@@ -1,6 +1,6 @@
 # FindBack - LS, SJ, ZR, AS, ZB
 # Keep this file ASCII only: pip on Chinese Windows reads it as GBK.
-# Tested together on Python 3.11 (2026-12-04). Change a version only after
+# Tested together on Python 3.11. Change a version only after
 # telling the group. mcp must stay 1.x: mcp 2.x renamed FastMCP and breaks
 # mcp_server/server.py.
 mcp==1.30.0

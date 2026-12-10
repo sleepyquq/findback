@@ -196,5 +196,5 @@ def make_brain():
 # ---------------------------------------------------------------------------
 # References
 # Numbers [1]-[4] follow README.md; [5]+ are added by package C.
-# [5] LangChain (langchain-openai, with_structured_output). https://github.com/langchain-ai/langchain (accessed 2026-12-08)
-# [6] Pydantic. https://github.com/pydantic/pydantic (accessed 2026-12-08)
+# [5] LangChain (langchain-openai, with_structured_output). https://github.com/langchain-ai/langchain
+# [6] Pydantic. https://github.com/pydantic/pydantic

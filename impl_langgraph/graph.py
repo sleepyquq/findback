@@ -283,4 +283,4 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 # References
 # Numbers [1]-[4] follow README.md; [5]+ are added by package C.
-# [3] LangGraph. https://github.com/langchain-ai/langgraph (accessed 2026-12-04)
+# [3] LangGraph. https://github.com/langchain-ai/langgraph

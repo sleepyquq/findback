@@ -61,7 +61,7 @@ Development switches, never for reported results:
 `FINDBACK_BRAIN=rules` (keyword stand-in, no API key) and
 `FINDBACK_TOOLS=local` (tool functions in-process instead of MCP).
 
-## Self-test (2026-12-10)
+## Self-test
 
 Dev case D001 and the six cases in `test_cases.json`, policies A/B/C, one
 run each, model `deepseek-flash` for both implementations, with package D's
@@ -94,7 +94,7 @@ session 2 without repeating a question in 4 of 4 runs (earlier tuning runs).
 
 Numbers [1]–[4] follow the main README.
 
-[1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk (accessed 2026-12-04)
-[3] LangGraph. https://github.com/langchain-ai/langgraph (accessed 2026-12-04)
-[4] LangChain MCP adapters. https://github.com/langchain-ai/langchain-mcp-adapters (accessed 2026-12-04)
-[5] LangChain (langchain-openai). https://github.com/langchain-ai/langchain (accessed 2026-12-08)
+[1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
+[3] LangGraph. https://github.com/langchain-ai/langgraph
+[4] LangChain MCP adapters. https://github.com/langchain-ai/langchain-mcp-adapters
+[5] LangChain (langchain-openai). https://github.com/langchain-ai/langchain

@@ -76,7 +76,7 @@ same final item, claim status, questions and number of turns on D001 and the
 self-test cases S1–S6 (`impl_langgraph/test_cases.json`) under all three
 policies.
 
-## Self-test with a real model (2026-12-10)
+## Self-test with a real model
 
 Dev case D001 and the six cases in `impl_langgraph/test_cases.json`, policies
 A/B/C, two repeats each, model `gpt-4.1-mini` (OpenAI, temperature 0). The
@@ -126,5 +126,5 @@ comparison. Latency includes starting the MCP server for each case.
 
 Numbers follow the main README.
 
-[1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk (accessed 2026-12-04)
-[2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python (accessed 2026-12-04)
+[1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
+[2] OpenAI Agents SDK. https://github.com/openai/openai-agents-python

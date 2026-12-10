@@ -3,7 +3,7 @@
 Team: LS, SJ, ZR, AS, ZB
 
 Draft by ZR for the contribution slide (Presentation part 3, presented by ZB).
-Source: the team work plan (FindBack_Final 分工与计划, 2026-12-08),
+Source: the team work plan (FindBack_Final 分工与计划),
 `docs/contributions.md` and the commit log. Before submission:
 
 - [ ] fill in student IDs (collected by LS)
@@ -38,12 +38,12 @@ other, E reviews A, D reviews E.
 - Presents: code demo part 1
 
 ### Zhou Renhao (ZR), package C
-- Done (2026-12-04): repository skeleton (folders, contract drafts, placeholder tools, eval pipeline)
-- Done (2026-12-08): `impl_langgraph/` LangGraph version: state graph
+- Done: repository skeleton (folders, contract drafts, placeholder tools, eval pipeline)
+- Done: `impl_langgraph/` LangGraph version: state graph
   (load_memory, intake, search, match, decide, ask, present, submit_claim,
   save_case), two-round limit, MCP tools through langchain-mcp-adapters, trace recording
-- Done (2026-12-08): cross-session memory demo (`impl_langgraph/memory_demo.py`)
-- Done (2026-12-10): failure analysis script (`impl_langgraph/failure_analysis.py`),
+- Done: cross-session memory demo (`impl_langgraph/memory_demo.py`)
+- Done: failure analysis script (`impl_langgraph/failure_analysis.py`),
   single-case demo command, this contribution page draft
 - *planned* failure analysis of the eval runs, handed to AS for the results slide
 - Presents: code demo part 2 (LangGraph version, cross-session memory, one live case)

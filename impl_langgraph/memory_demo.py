@@ -90,5 +90,5 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 # References
 # Numbers [1]-[4] follow README.md; [5]+ are added by package C.
-# [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk (accessed 2026-12-04)
-# [3] LangGraph. https://github.com/langchain-ai/langgraph (accessed 2026-12-04)
+# [1] Model Context Protocol, Python SDK. https://github.com/modelcontextprotocol/python-sdk
+# [3] LangGraph. https://github.com/langchain-ai/langgraph
